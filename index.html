@@ -123,7 +123,7 @@
     font-size:19px;letter-spacing:.01em;display:flex;align-items:center;gap:8px;
   }
   .p-head p{margin:3px 0 0;font-size:12px;color:var(--ink-soft)}
-  .p-scroll{flex:1 1 auto;overflow-y:auto;padding:6px 18px 10px;overscroll-behavior:contain}
+  .p-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;padding:6px 18px 10px;overscroll-behavior:contain;display:flex;flex-direction:column}
   .p-scroll::-webkit-scrollbar{width:8px}
   .p-scroll::-webkit-scrollbar-thumb{background:#eadbc4;border-radius:8px;border:2px solid transparent;background-clip:content-box}
   .sec{padding:14px 0 4px}
@@ -186,10 +186,10 @@
   .chip:hover{background:#fff0dc;border-style:solid;border-color:#ffcf9f;color:#a8622f}
 
   /* chat */
-  .chat-sec{display:flex;flex-direction:column;padding-top:14px}
+  .chat-sec{display:flex;flex-direction:column;padding-top:14px;flex:1 1 auto;min-height:180px}
   .log{
     display:flex;flex-direction:column;gap:7px;
-    min-height:130px;max-height:250px;overflow-y:auto;
+    flex:1 1 auto;min-height:110px;overflow-y:auto;
     padding:4px 2px 8px;overscroll-behavior:contain;
   }
   .log::-webkit-scrollbar{width:6px}
@@ -227,9 +227,9 @@
   .modal{
     position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
     padding:18px;background:rgba(74,56,38,.34);backdrop-filter:blur(4px);
-    opacity:0;pointer-events:none;transition:.22s;
+    opacity:0;pointer-events:none;visibility:hidden;transition:opacity .22s, visibility .22s;
   }
-  .modal.on{opacity:1;pointer-events:auto}
+  .modal.on{opacity:1;pointer-events:auto;visibility:visible}
   .sheet{
     width:100%;max-width:460px;max-height:88dvh;overflow-y:auto;
     background:var(--paper);border-radius:24px;padding:22px;
@@ -288,7 +288,7 @@
     .p-head p{font-size:11px}
     .p-scroll{padding:2px 15px 8px}
     .sec{padding:11px 0 2px}
-    .log{min-height:110px;max-height:190px}
+    .log{min-height:78px}
     .p-foot{padding:9px 15px 11px}
     .meet{padding:12px}
   }
@@ -413,7 +413,7 @@
 
   const SEATS = {
     office:  [[70,25.5],[92,25.5],[114,25.5]],
-    meeting: [[24,36],[31,15],[38,36]],
+    meeting: [[23,37.6],[30,13],[39,37.6]],
     cafe:    [[25,79],[33,83],[41,74]],
     lounge:  [[69,69],[82,71],[94,78]]
   };
@@ -729,9 +729,6 @@
     add(93.1, chair(20.4, 77.4));
     add(150, plantTall(10.4, 84.4, 1.25));
     add(151, plantTall(41.6, 85.4, 0.85));
-    // 오픈 사인
-    add(152, `<path d="M${P(8.4, 62.6, 0)[0]},${P(8.4, 62.6, 0)[1]} L${P(8.4, 62.6, 0)[0]},${+P(8.4, 62.6, 0)[1] - 60} L${+P(8.4, 62.6, 0)[0] + 42},${+P(8.4, 62.6, 0)[1] - 64} L${+P(8.4, 62.6, 0)[0] + 42},${+P(8.4, 62.6, 0)[1] - 22} Z" fill="#fff9ee" stroke="#e4d0b4" stroke-width="1.2"/>`);
-    add(152.1, `<text x="${+P(8.4, 62.6, 0)[0] + 21}" y="${+P(8.4, 62.6, 0)[1] - 40}" text-anchor="middle" font-size="11" fill="#c98a56">OPEN</text>`);
 
     /* =========================================================
        라운지 (x 58..120, y 56..88)
@@ -793,18 +790,18 @@
   /* 구역 이름표 */
   function buildZoneTags() {
     const tags = [
-      { t:'오픈형 사무실', x:70, y:6.5, ico:'💻', col:'#2f9fb5' },
-      { t:'다용도 회의실', x:12, y:6.5, ico:'🪑', col:'#b07a3f' },
-      { t:'셀프카페',     x:10, y:51,  ico:'☕', col:'#a2622f' },
-      { t:'라운지',       x:62, y:52,  ico:'🛋️', col:'#8a6bb8' }
+      { t:'오픈형 사무실', x:76, y:3.4, ico:'💻', col:'#2f9fb5' },
+      { t:'다용도 회의실', x:20, y:3.4, ico:'🪑', col:'#b07a3f' },
+      { t:'셀프카페',     x:12, y:50.4, ico:'☕', col:'#a2622f' },
+      { t:'라운지',       x:66, y:50.4, ico:'🛋️', col:'#8a6bb8' }
     ];
     return tags.map(z => {
       const [sx, sy] = P(z.x, z.y, 0);
-      const w = z.t.length * 12.4 + 42;
+      const w = z.t.length * 11.6 + 40;
       return `<g class="zlabel">
-        <rect x="${+sx - w / 2}" y="${+sy - 15}" width="${w}" height="27" rx="13.5" fill="#fffdf8" opacity=".94" stroke="#f0e1cb" stroke-width="1.2"/>
-        <circle cx="${+sx - w / 2 + 15}" cy="${+sy - 1.5}" r="3.6" fill="${z.col}"/>
-        <text x="${+sx + 4}" y="${+sy + 4}" text-anchor="middle" font-size="12.5" fill="#7a6350">${esc(z.t)}</text>
+        <rect x="${+sx - w / 2}" y="${+sy - 14}" width="${w}" height="26" rx="13" fill="#fffdf8" opacity=".94" stroke="#f0e1cb" stroke-width="1.2"/>
+        <circle cx="${+sx - w / 2 + 14}" cy="${+sy - 1}" r="3.4" fill="${z.col}"/>
+        <text x="${+sx + 4}" y="${+sy + 4}" text-anchor="middle" font-size="11.8" fill="#7a6350">${esc(z.t)}</text>
       </g>`;
     }).join('');
   }
@@ -840,10 +837,10 @@
         <ellipse cx="19" cy="-9" rx="5" ry="3.4" fill="${t.body2}"/>
       </g>
       <text class="c-name" x="0" y="26" text-anchor="middle">${esc(c.short)}</text>
-      <g id="bub-${c.id}" class="bubble" transform="translate(0,-96)">
+      <g id="bub-${c.id}" class="bubble" transform="translate(0,-94)">
         <rect id="bubr-${c.id}" x="-40" y="-27" width="80" height="29" rx="14.5" fill="#fffdf8" stroke="#ecdac2" stroke-width="1.3"/>
         <path id="bubt-${c.id}" d="M-5.5,-0.5 L0,8 L5.5,-0.5 Z" fill="#fffdf8" stroke="#ecdac2" stroke-width="1.3"/>
-        <text id="bubtx-${c.id}" x="0" y="-7" text-anchor="middle" font-size="12.5" fill="#6b5642">·</text>
+        <text id="bubtx-${c.id}" x="0" y="-7" text-anchor="middle" font-size="13.5" fill="#6b5642">·</text>
       </g>
     </g>`;
   }
@@ -986,7 +983,7 @@
       c.phase += dt * (c.walking ? 11 : 2.2);
       const bob = c.walking ? -Math.abs(Math.sin(c.phase)) * 4.2 : Math.sin(c.phase) * 1.1;
       const squash = c.walking ? 1 + Math.sin(c.phase * 2) * 0.035 : 1 + Math.sin(c.phase) * 0.012;
-      const SC = 1.16;
+      const SC = 1.24;
       n.body.setAttribute('transform', `translate(0,${bob.toFixed(2)}) scale(${(c.face * squash * SC).toFixed(3)},${(SC / squash).toFixed(3)})`);
       n.armL.setAttribute('transform', `rotate(${(c.walking ? Math.sin(c.phase) * 26 : Math.sin(c.phase * .9) * 5).toFixed(1)} -21.5 -30)`);
       n.armR.setAttribute('transform', `rotate(${(c.walking ? -Math.sin(c.phase) * 26 : -Math.sin(c.phase * .9) * 5).toFixed(1)} 21.5 -30)`);
