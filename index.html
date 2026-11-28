@@ -848,6 +848,13 @@
         <ellipse cx="-19" cy="-9" rx="5" ry="3.4" fill="${t.body2}"/>
         <ellipse cx="19" cy="-9" rx="5" ry="3.4" fill="${t.body2}"/>
       </g>
+    </g>`;
+  }
+
+  /* 이름표 + 말풍선 (항상 가구 위에 보이도록 별도 레이어) */
+  function overlayMarkup(c) {
+    return `
+    <g id="ov-${c.id}" class="char-ov" style="pointer-events:none">
       <text class="c-name" x="0" y="26" text-anchor="middle">${esc(c.short)}</text>
       <g id="bub-${c.id}" class="bubble" transform="translate(0,-94)">
         <rect id="bubr-${c.id}" x="-40" y="-27" width="80" height="29" rx="14.5" fill="#fffdf8" stroke="#ecdac2" stroke-width="1.3"/>
@@ -882,7 +889,8 @@
     svg.innerHTML = `<defs>${defsMarkup()}</defs>`
       + buildFloor() + buildWalls() + buildFurniture()
       + CHARS.map(charMarkup).join('')
-      + `<g id="labelLayer">${buildZoneTags()}</g>`;
+      + `<g id="labelLayer">${buildZoneTags()}</g>`
+      + `<g id="ovLayer" style="pointer-events:none">${CHARS.map(overlayMarkup).join('')}</g>`;
 
     CHARS.forEach(c => {
       c.x = 0; c.y = 0; c.tx = 0; c.ty = 0;
@@ -895,6 +903,7 @@
         shadow: document.getElementById('sh-' + c.id),
         armL: document.getElementById('armL-' + c.id),
         armR: document.getElementById('armR-' + c.id),
+        ov: document.getElementById('ov-' + c.id),
         bubble: document.getElementById('bub-' + c.id),
         bubRect: document.getElementById('bubr-' + c.id),
         bubText: document.getElementById('bubtx-' + c.id)
@@ -1023,7 +1032,9 @@
       n.armL.setAttribute('transform', `rotate(${(c.walking ? Math.sin(c.phase) * 26 : Math.sin(c.phase * .9) * 5).toFixed(1)} -21.5 -30)`);
       n.armR.setAttribute('transform', `rotate(${(c.walking ? -Math.sin(c.phase) * 26 : -Math.sin(c.phase * .9) * 5).toFixed(1)} 21.5 -30)`);
       n.shadow.setAttribute('opacity', c.walking ? 0.11 : 0.17);
-      n.root.setAttribute('transform', `translate(${P(c.x, c.y, 0)[0]},${P(c.x, c.y, 0)[1]})`);
+      const [cx2, cy2] = P(c.x, c.y, 0);
+      n.root.setAttribute('transform', `translate(${cx2},${cy2})`);
+      if (n.ov) n.ov.setAttribute('transform', `translate(${cx2},${cy2})`);
       if (c.walking) sortChars(false);
       // 말풍선 되돌리기
       if (c.bubbleUntil && now > c.bubbleUntil) {
