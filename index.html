@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>🏢 합동 비서실 · 희동&버들&튼튼 · 히로시 · 이보슬</title>
+<meta name="description" content="유림, 심찬미, 이보슬 세 사람의 피클이 함께 쓰는 아기자기한 합동 비서실" />
+<meta name="theme-color" content="#f7ead8" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --cream:#fdf6ea;
+    --paper:#fffdf8;
+    --line:#f0e1cb;
+    --ink:#4c3a2c;
+    --ink-soft:#8d7660;
+    --cyan:#7fe3f0;
+    --cyan-deep:#39b9cf;
+    --coral:#ff9f6b;
+    --coral-deep:#f4763f;
+    --mint:#a9ecc6;
+    --lav:#cdb9f7;
+    --shadow:0 20px 45px -24px rgba(120,86,45,.45);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:'Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 12% 8%, #fffaf0 0%, transparent 45%),
+      radial-gradient(circle at 88% 92%, #ffeeda 0%, transparent 50%),
+      linear-gradient(160deg,#fbf1e1,#f6e6d2 60%,#efdcc4);
+    overflow:hidden;
+  }
+  button{font-family:inherit;color:inherit;cursor:pointer}
+  input{font-family:inherit;color:inherit}
+
+  .app{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 404px;
+    gap:14px;
+    height:100dvh;
+    padding:14px;
+  }
+
+  /* ---------- scene ---------- */
+  .stage{
+    position:relative;
+    min-width:0;
+    border-radius:30px;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 50% 22%, #fffaf1 0%, #fbf0df 45%, #f3e2ca 100%);
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7), inset 0 -30px 60px -40px rgba(150,110,60,.35), var(--shadow);
+  }
+  .stage::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(circle at 50% 45%, transparent 55%, rgba(158,120,74,.13) 100%);
+  }
+  .stage svg{width:100%;height:100%;display:block}
+  .overlay{position:absolute;inset:0;pointer-events:none;z-index:5}
+  .brand{
+    position:absolute;top:16px;left:18px;
+    display:flex;align-items:center;gap:9px;
+    padding:9px 16px 9px 13px;border-radius:999px;
+    background:rgba(255,253,247,.86);
+    backdrop-filter:blur(8px);
+    border:1.5px solid rgba(255,255,255,.85);
+    box-shadow:0 10px 22px -14px rgba(120,86,45,.6);
+    pointer-events:none;
+  }
+  .brand b{font-family:'Jua',sans-serif;font-weight:400;font-size:17px;letter-spacing:.01em}
+  .brand small{display:block;font-size:10.5px;color:var(--ink-soft);margin-top:-2px;letter-spacing:.02em}
+  .conn{
+    position:absolute;top:16px;right:18px;
+    display:flex;align-items:center;gap:7px;
+    padding:8px 14px;border-radius:999px;font-size:12px;
+    background:rgba(255,253,247,.86);backdrop-filter:blur(8px);
+    border:1.5px solid rgba(255,255,255,.85);
+    box-shadow:0 10px 22px -14px rgba(120,86,45,.6);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:#c9b79f;box-shadow:0 0 0 3px rgba(201,183,159,.22)}
+  .conn.live .dot{background:#3ecf8e;box-shadow:0 0 0 3px rgba(62,207,142,.2);animation:pulse 2s infinite}
+  .conn.demo .dot{background:#ffb15c;box-shadow:0 0 0 3px rgba(255,177,92,.22)}
+  .conn.error .dot{background:#f2766b;box-shadow:0 0 0 3px rgba(242,118,107,.2)}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+
+  .toast{
+    position:absolute;left:50%;top:74px;transform:translate(-50%,-14px);
+    padding:13px 22px;border-radius:20px;text-align:center;
+    background:rgba(255,253,247,.96);
+    border:1.5px solid #ffd9bf;
+    box-shadow:0 18px 34px -18px rgba(160,100,50,.55);
+    opacity:0;pointer-events:none;transition:.4s cubic-bezier(.2,.9,.3,1.2);
+    z-index:6;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast b{font-family:'Jua',sans-serif;font-weight:400;font-size:16px;display:block}
+  .toast span{font-size:12px;color:var(--ink-soft)}
+
+  /* ---------- panel ---------- */
+  .panel{
+    display:flex;flex-direction:column;min-height:0;
+    background:linear-gradient(180deg,rgba(255,253,248,.98),rgba(255,249,239,.98));
+    border:1.5px solid rgba(255,255,255,.9);
+    border-radius:28px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .p-head{
+    padding:16px 18px 13px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#fffdf9,#fff8ee);
+    flex:0 0 auto;
+  }
+  .p-head h1{
+    margin:0;font-family:'Jua',sans-serif;font-weight:400;
+    font-size:19px;letter-spacing:.01em;display:flex;align-items:center;gap:8px;
+  }
+  .p-head p{margin:3px 0 0;font-size:12px;color:var(--ink-soft)}
+  .p-scroll{flex:1 1 auto;overflow-y:auto;padding:6px 18px 10px;overscroll-behavior:contain}
+  .p-scroll::-webkit-scrollbar{width:8px}
+  .p-scroll::-webkit-scrollbar-thumb{background:#eadbc4;border-radius:8px;border:2px solid transparent;background-clip:content-box}
+  .sec{padding:14px 0 4px}
+  .sec h2{
+    margin:0 0 9px;font-size:11px;font-weight:400;letter-spacing:.09em;
+    color:#b39c84;text-transform:uppercase;
+  }
+
+  .me-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .me{
+    display:flex;flex-direction:column;align-items:center;gap:5px;
+    padding:9px 4px 8px;border-radius:16px;
+    background:#fffdf9;border:1.5px solid var(--line);
+    transition:.18s;font-size:11px;line-height:1.2;text-align:center;
+  }
+  .me:hover{transform:translateY(-1.5px);box-shadow:0 10px 18px -14px rgba(120,86,45,.6)}
+  .me .face{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 -3px 6px rgba(0,0,0,.07), 0 0 0 3px rgba(255,255,255,.8)}
+  .me .nm{font-weight:600;word-break:keep-all;max-width:100%}
+  .me .ow{color:#a58e77;font-size:10px}
+  .me.on{border-color:var(--cyan);background:linear-gradient(180deg,#f2feff,#eafcff);box-shadow:0 8px 20px -14px rgba(57,185,207,.8)}
+  .me.on .nm{color:var(--cyan-deep)}
+
+  .zones{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .zbtn{
+    display:flex;align-items:center;gap:8px;
+    padding:11px 11px;border-radius:15px;font-size:13px;text-align:left;
+    background:#fffdf9;border:1.5px solid var(--line);transition:.18s;
+  }
+  .zbtn:hover{transform:translateY(-1.5px);border-color:#e4cfae;box-shadow:0 10px 18px -14px rgba(120,86,45,.6)}
+  .zbtn .ico{font-size:15px}
+  .zbtn.on{background:linear-gradient(180deg,#fff6ea,#ffeedd);border-color:#ffc59b}
+  .meet{
+    width:100%;margin-top:8px;padding:13px;border:none;border-radius:17px;
+    font-family:'Jua',sans-serif;font-size:15px;font-weight:400;color:#fff;
+    background:linear-gradient(135deg,#ffb37a,#f97a45);
+    box-shadow:0 12px 22px -12px rgba(249,122,69,.85);
+    transition:.18s;letter-spacing:.01em;
+  }
+  .meet:hover{transform:translateY(-1.5px);box-shadow:0 16px 26px -12px rgba(249,122,69,.9)}
+  .meet:active{transform:scale(.985)}
+  .meet.on{background:linear-gradient(135deg,#8fdcc9,#3fbfa2);box-shadow:0 12px 22px -12px rgba(63,191,162,.85)}
+
+  .status-form{display:flex;gap:7px}
+  .status-form input{
+    flex:1;min-width:0;padding:10px 13px;border-radius:13px;
+    border:1.5px solid var(--line);background:#fff;font-size:13px;outline:none;
+    transition:.16s;
+  }
+  .status-form input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(127,227,240,.25)}
+  .status-form button{
+    padding:0 14px;border-radius:13px;border:1.5px solid var(--line);background:#fff;
+    font-size:12.5px;transition:.16s;
+  }
+  .status-form button:hover{background:#fff6ea;border-color:#ffc59b}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{
+    padding:6px 11px;border-radius:999px;font-size:11.5px;
+    background:#fffaf2;border:1.4px dashed #eedcc2;color:#8b7358;transition:.16s;
+  }
+  .chip:hover{background:#fff0dc;border-style:solid;border-color:#ffcf9f;color:#a8622f}
+
+  /* chat */
+  .chat-sec{display:flex;flex-direction:column;padding-top:14px}
+  .log{
+    display:flex;flex-direction:column;gap:7px;
+    min-height:130px;max-height:250px;overflow-y:auto;
+    padding:4px 2px 8px;overscroll-behavior:contain;
+  }
+  .log::-webkit-scrollbar{width:6px}
+  .log::-webkit-scrollbar-thumb{background:#eadbc4;border-radius:8px}
+  .msg{max-width:86%;padding:8px 12px;border-radius:15px 15px 15px 5px;background:#fff;border:1.3px solid #f1e5d4;font-size:12.5px;line-height:1.45;word-break:break-word;box-shadow:0 6px 12px -12px rgba(120,86,45,.7)}
+  .msg .who{display:flex;align-items:center;gap:5px;font-size:10.5px;color:#a58e77;margin-bottom:3px}
+  .msg .who i{width:7px;height:7px;border-radius:50%;display:inline-block}
+  .msg.mine{align-self:flex-end;border-radius:15px 15px 5px 15px;background:linear-gradient(180deg,#f1feff,#e6fbff);border-color:#c9eef3}
+  .msg.sys{align-self:center;max-width:96%;text-align:center;background:#fff6e8;border-color:#ffe3c4;color:#a2764d;font-size:11.5px;border-radius:12px}
+  .chat-form{display:flex;gap:7px;margin-top:2px}
+  .chat-form input{
+    flex:1;min-width:0;padding:12px 15px;border-radius:15px;
+    border:1.5px solid var(--line);background:#fff;font-size:13.5px;outline:none;transition:.16s;
+  }
+  .chat-form input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(127,227,240,.25)}
+  .chat-form button{
+    width:48px;border:none;border-radius:15px;color:#fff;font-size:16px;
+    background:linear-gradient(135deg,#7fe3f0,#36b6cd);
+    box-shadow:0 10px 18px -12px rgba(54,182,205,.9);transition:.16s;
+  }
+  .chat-form button:hover{transform:translateY(-1.5px)}
+
+  .p-foot{
+    flex:0 0 auto;display:flex;gap:7px;padding:11px 18px 14px;border-top:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(255,250,241,.5),#fff8ee);
+  }
+  .p-foot button{
+    flex:1;padding:10px;border-radius:13px;border:1.5px solid var(--line);
+    background:#fffdf9;font-size:11.5px;transition:.16s;white-space:nowrap;
+  }
+  .p-foot button:hover{background:#fff6ea;border-color:#ffc59b}
+  .p-foot button.on{background:#eafcff;border-color:#bfeef5;color:#2f9fb5}
+
+  /* modal */
+  .modal{
+    position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
+    padding:18px;background:rgba(74,56,38,.34);backdrop-filter:blur(4px);
+    opacity:0;pointer-events:none;transition:.22s;
+  }
+  .modal.on{opacity:1;pointer-events:auto}
+  .sheet{
+    width:100%;max-width:460px;max-height:88dvh;overflow-y:auto;
+    background:var(--paper);border-radius:24px;padding:22px;
+    box-shadow:0 30px 60px -20px rgba(80,55,30,.5);
+    transform:translateY(10px) scale(.985);transition:.24s cubic-bezier(.2,.9,.3,1.2);
+  }
+  .modal.on .sheet{transform:none}
+  .sheet h3{margin:0 0 4px;font-family:'Jua',sans-serif;font-weight:400;font-size:18px}
+  .sheet p{margin:0 0 14px;font-size:12px;color:var(--ink-soft);line-height:1.55}
+  .field{margin-bottom:11px}
+  .field label{display:block;font-size:11.5px;color:#a58e77;margin-bottom:5px}
+  .field input{
+    width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);
+    background:#fff;font-size:12.5px;outline:none;transition:.16s;
+  }
+  .field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(127,227,240,.22)}
+  .sheet .row{display:flex;gap:8px;margin-top:14px}
+  .sheet .row button{
+    flex:1;padding:12px;border-radius:13px;border:1.5px solid var(--line);background:#fff;font-size:13px;transition:.16s;
+  }
+  .sheet .row .primary{
+    border:none;color:#fff;background:linear-gradient(135deg,#7fe3f0,#36b6cd);
+    box-shadow:0 12px 22px -14px rgba(54,182,205,.9);
+  }
+  .sheet .row .ghost{color:#b0613a;border-color:#ffd9c2;background:#fff6ee}
+  .steps{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#fff8ee;border:1.3px dashed #f0dcc0;font-size:11.5px;line-height:1.7;color:#8b7358}
+  .steps b{color:#a2764d}
+  .steps code{background:#fff;border:1px solid #f1e2cb;border-radius:6px;padding:1px 5px;font-size:11px}
+
+  /* ---------- svg bits ---------- */
+  #scene text{font-family:'Gowun Dodum','Apple SD Gothic Neo',sans-serif}
+  .c-name{font-size:11.5px;fill:#7a6350;paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round}
+  .cb{transition:opacity .2s}
+  .bubble{opacity:0;transition:opacity .28s, transform .28s}
+  .bubble.on{opacity:1}
+  .zlabel{transition:opacity .3s}
+  @media (prefers-reduced-motion: reduce){ .toast,.modal,.sheet{transition:none} }
+
+  /* ---------- mobile ---------- */
+  @media (max-width:900px){
+    .app{
+      grid-template-columns:1fr;
+      grid-template-rows:minmax(240px,42dvh) minmax(0,1fr);
+      gap:8px;padding:8px;
+    }
+    .stage{border-radius:24px}
+    .brand{top:11px;left:11px;padding:6px 13px 6px 10px}
+    .brand b{font-size:14px}
+    .brand small{display:none}
+    .conn{top:11px;right:11px;padding:6px 11px;font-size:10.5px}
+    .toast{top:58px;padding:10px 16px}
+    .toast b{font-size:14px}
+    .panel{border-radius:22px}
+    .p-head{padding:12px 15px 10px}
+    .p-head h1{font-size:16px}
+    .p-head p{font-size:11px}
+    .p-scroll{padding:2px 15px 8px}
+    .sec{padding:11px 0 2px}
+    .log{min-height:110px;max-height:190px}
+    .p-foot{padding:9px 15px 11px}
+    .meet{padding:12px}
+  }
+  @media (max-width:380px){
+    .me-row{grid-template-columns:1fr 1fr}
+    .me-row .me:last-child{grid-column:span 2}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <svg id="scene" viewBox="0 0 1640 1200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="합동 비서실 아이소메트릭 사무실"></svg>
+
+    <div class="overlay">
+      <div class="brand">
+        <span style="font-size:19px">🏢</span>
+        <span><b>합동 비서실</b><small>희동&amp;버들&amp;튼튼 · 히로시 · 이보슬</small></span>
+      </div>
+      <div class="conn demo" id="connChip"><span class="dot"></span><span id="connText">데모 모드</span></div>
+      <div class="toast" id="toast"><b></b><span></span></div>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <div class="p-head">
+      <h1>🏢 합동 비서실</h1>
+      <p>유림 · 심찬미 · 이보슬, 세 피클이 함께 쓰는 사무실</p>
+    </div>
+
+    <div class="p-scroll">
+      <section class="sec">
+        <h2>내 피클</h2>
+        <div class="me-row" id="meRow"></div>
+      </section>
+
+      <section class="sec">
+        <h2>이동</h2>
+        <div class="zones" id="zoneGrid"></div>
+        <button class="meet" id="meetBtn">📢 회의 소집</button>
+      </section>
+
+      <section class="sec">
+        <h2>상태 메시지</h2>
+        <form class="status-form" id="statusForm" autocomplete="off">
+          <input id="statusInput" maxlength="24" placeholder="예: 클립 편집 중" aria-label="상태 메시지" />
+          <button type="submit">적용</button>
+        </form>
+        <div class="chips" id="statusChips"></div>
+      </section>
+
+      <section class="sec chat-sec">
+        <h2>실시간 채팅</h2>
+        <div class="log" id="chatLog" aria-live="polite"></div>
+        <form class="chat-form" id="chatForm" autocomplete="off">
+          <input id="chatInput" maxlength="200" placeholder="메시지를 입력하세요" aria-label="메시지" />
+          <button type="submit" aria-label="전송">➤</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="p-foot">
+      <button id="motionBtn" class="on">🎬 모션 ON</button>
+      <button id="settingsBtn">⚙️ 실시간 DB 설정</button>
+    </div>
+  </aside>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet">
+    <h3 id="modalTitle">⚙️ 실시간 DB 설정 (Supabase)</h3>
+    <p>무료 Supabase 프로젝트의 URL과 anon key를 넣으면 세 사람 폰에서 피클이 실시간으로 같이 움직이고 대화해요. 비워 두면 이 기기 안에서만 데모로 동작해요.</p>
+    <div class="field">
+      <label for="sbUrl">SUPABASE_URL</label>
+      <input id="sbUrl" spellcheck="false" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+    </div>
+    <div class="field">
+      <label for="sbKey">SUPABASE_ANON_KEY</label>
+      <input id="sbKey" spellcheck="false" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." />
+    </div>
+    <div class="row">
+      <button class="ghost" id="sbClear" type="button">해제</button>
+      <button class="primary" id="sbSave" type="button">저장하고 연결</button>
+    </div>
+    <div class="steps">
+      <b>처음 한 번만 하면 돼요</b><br />
+      1. <code>supabase.com</code> 무료 프로젝트를 만들어요.<br />
+      2. 왼쪽 <b>SQL Editor</b>에 이 저장소의 <code>supabase-schema.sql</code> 내용을 붙여 넣고 실행해요.<br />
+      3. <b>Project Settings → API</b>에서 Project URL과 anon public key를 복사해 위에 넣어요.<br />
+      4. 저장하면 주소 뒤에 <code>?sb_url=…&amp;sb_key=…</code> 로도 바로 열 수 있어요.
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   합동 비서실 · isometric pickle office
+   - 순수 HTML/CSS/SVG + Vanilla JS (빌드 없음)
+   - Supabase Realtime (presence + postgres_changes) / 로컬 폴백
+   ========================================================= */
+(() => {
+  'use strict';
+
+  /* ---------- 설정 ---------- */
+  const S = 8, COS = 0.8660254, OX = 725, OY = 255;
+
+  const ZONES = {
+    office:  { name:'오픈형 사무실', icon:'💻', status:'업무 중' },
+    meeting: { name:'다용도 회의실', icon:'🪑', status:'회의 중' },
+    cafe:    { name:'셀프카페',     icon:'☕', status:'커피 타임' },
+    lounge:  { name:'라운지',       icon:'🛋️', status:'휴식 중' }
+  };
+
+  const CHARS = [
+    { id:'heedeung', name:'희동&버들&튼튼', short:'희동&버들', owner:'유림',
+      theme:{ body:'#7ce3f0', body2:'#c6f6fc', ear:'#ffc99b', mouth:'#ff9b53', glow:'#ffab5e', name:'#2f9fb5' } },
+    { id:'hiroshi',  name:'히로시', short:'히로시', owner:'심찬미',
+      theme:{ body:'#cbb7f7', body2:'#e9e0ff', ear:'#ffdca6', mouth:'#ff8f7a', glow:'#b79bff', name:'#7b5fb8' } },
+    { id:'boseul',   name:'이보슬 피클', short:'이보슬', owner:'이보슬',
+      theme:{ body:'#a8ecc5', body2:'#dcfaea', ear:'#ffd2d2', mouth:'#ff8a9a', glow:'#7fd9a2', name:'#3f9a6f' } }
+  ];
+
+  const SEATS = {
+    office:  [[70,25.5],[92,25.5],[114,25.5]],
+    meeting: [[24,36],[31,15],[38,36]],
+    cafe:    [[25,79],[33,83],[41,74]],
+    lounge:  [[69,69],[82,71],[94,78]]
+  };
+
+  const STATUS_CHIPS = ['업무 중','집중 중','클립 편집 중','커피 타임','열일 중','휴식 중','회의 중','점심 먹는 중'];
+
+  /* ---------- 상태 ---------- */
+  const clientId = Math.random().toString(36).slice(2, 10);
+  const store = {
+    get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+    set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+    del(k){ try { localStorage.removeItem(k); } catch(e){} }
+  };
+
+  const state = {
+    myId: store.get('po.myId', 'heedeung'),
+    meeting: false,
+    motion: store.get('po.motion', true),
+    remote: false,
+    supabase: null,
+    channel: null,
+    peers: 0
+  };
+
+  const nodes = {};           // char id -> refs
+  let lastFrame = performance.now();
+  let wanderTimer = 7 + Math.random() * 6;
+
+  /* =========================================================
+     ISO 그리기 도우미
+     ========================================================= */
+  const P = (x, y, z = 0) => [
+    ((x - y) * COS * S + OX).toFixed(1),
+    ((x + y) * 0.5 * S - z * S + OY).toFixed(1)
+  ];
+  const pt = (x, y, z = 0) => { const p = P(x, y, z); return p[0] + ',' + p[1]; };
+
+  function poly(list, fill, extra = '') {
+    return `<polygon points="${list.map(p => pt(p[0], p[1], p[2] || 0)).join(' ')}" fill="${fill}" ${extra}/>`;
+  }
+  /* 박스: 윗면 / +x면 / +y면 */
+  function box(x, y, w, d, h, c, z0 = 0, extra = '') {
+    const z1 = z0 + h;
+    return poly([[x + w, y, z0], [x + w, y + d, z0], [x + w, y + d, z1], [x + w, y, z1]], c.right, extra)
+         + poly([[x, y + d, z0], [x + w, y + d, z0], [x + w, y + d, z1], [x, y + d, z1]], c.front, extra)
+         + poly([[x, y, z1], [x + w, y, z1], [x + w, y + d, z1], [x, y + d, z1]], c.top, extra);
+  }
+  /* 원기둥 */
+  function cyl(cx, cy, r, h, c, z0 = 0, extra = '') {
+    const rx = r * S * 1.2247, ry = r * S * 0.7071;
+    const [sx, syTop] = P(cx, cy, z0 + h);
+    const syBot = +(syTop) + h * S;
+    return `<path d="M${sx - rx},${syTop} A${rx},${ry} 0 0 0 ${sx + rx},${syTop} L${sx + rx},${syBot} A${rx},${ry} 0 0 1 ${sx - rx},${syBot} Z" fill="${c.front}" ${extra}/>`
+         + `<ellipse cx="${sx}" cy="${syTop}" rx="${rx}" ry="${ry}" fill="${c.top}" ${extra}/>`;
+  }
+  function shadow(cx, cy, r, op = 0.12) {
+    const [sx, sy] = P(cx, cy, 0);
+    return `<ellipse cx="${sx}" cy="${sy}" rx="${r * S * 1.1}" ry="${r * S * 0.62}" fill="#6b4a2b" opacity="${op}"/>`;
+  }
+  function plant(cx, cy, scale = 1) {
+    const [sx, sy] = P(cx, cy, 0);
+    const s = scale;
+    let out = shadow(cx, cy, 2.2 * s, 0.1);
+    out += cyl(cx, cy, 2.1 * s, 2.6 * s, { top:'#f6e2c8', front:'#e2c3a0' });
+    const leaves = [
+      [-10 * s, -16 * s, -22, '#79b96b'], [9 * s, -20 * s, 18, '#69ab5c'],
+      [0, -26 * s, 2, '#8ac577'], [-14 * s, -26 * s, -34, '#66a659'], [14 * s, -25 * s, 30, '#8ccd7f']
+    ];
+    for (const [dx, dy, rot, col] of leaves) {
+      out += `<ellipse cx="${+sx + dx}" cy="${+(sy - 18 * s) + dy}" rx="${6.4 * s}" ry="${11 * s}" fill="${col}" transform="rotate(${rot} ${+sx + dx} ${+(sy - 18 * s) + dy})" opacity=".96"/>`;
+    }
+    return out;
+  }
+  function chair(x, y, dir = 1, c = { seat:'#f3e6d2', back:'#e6d3b8' }) {
+    // dir 1: 등받이가 -y 쪽(책상 반대), 캐릭터는 +y
+    let out = shadow(x + 1.6, y + 1.6, 1.8, 0.1);
+    out += box(x, y, 3.2, 3.2, 2.6, { top:c.seat, front:'#d9c3a4', right:'#cfb795' });
+    out += box(x + 0.2, y - 0.6, 3.0, 0.9, 4.6, { top:c.back, front:c.back, right:'#d4bd9c' });
+    return out;
+  }
+  function desk(x, y, w = 16, d = 8) {
+    const wood = { top:'#f7e3c6', front:'#e2c5a0', right:'#d8b892' };
+    let out = shadow(x + w / 2, y + d / 2, 6, 0.1);
+    // 다리
+    const legs = [[x + 0.6, y + 0.6], [x + w - 2.2, y + 0.6], [x + 0.6, y + d - 2.2], [x + w - 2.2, y + d - 2.2]];
+    for (const [lx, ly] of legs) out += box(lx, ly, 1.6, 1.6, 4.2, { top:'#c9a982', front:'#bd9a72', right:'#b08e68' });
+    out += box(x, y, w, d, 1.5, wood, 4.2);
+    // 서랍
+    out += box(x + 0.8, y + d - 3.4, 4.0, 2.6, 3.4, { top:'#eed7b6', front:'#dcbf98', right:'#d3b58d' });
+    return out;
+  }
+  function monitor(x, y) {
+    let out = '';
+    out += box(x + 1.2, y + 1.0, 0.9, 0.9, 1.6, { top:'#9c8a76', front:'#8b7a68', right:'#7d6d5c' }, 5.7);
+    out += box(x, y, 6.6, 0.7, 4.4, { top:'#e6eef2', front:'#b9d7e0', right:'#a9c8d2' }, 6.6);
+    out += poly([[x + 0.4, y + 0.05, 11.4], [x + 6.2, y + 0.05, 11.4], [x + 6.2, y + 0.05, 7.0], [x + 0.4, y + 0.05, 7.0]], '#eafaff', 'opacity=".95"');
+    out += `<circle cx="${P(x + 1.1, y + 0.05, 10.6)[0]}" cy="${P(x + 1.1, y + 0.05, 10.6)[1]}" r="1.6" fill="#7fe3f0" opacity=".8"/>`;
+    return out;
+  }
+  function plantTall(cx, cy, s = 1.15) { return plant(cx, cy, s); }
+
+  /* =========================================================
+     장면 조립
+     ========================================================= */
+  function buildFloor() {
+    let g = '';
+    // 바닥 그림자
+    g += poly([[0, 0.6], [128, 0.6], [128, 96.6], [0, 96.6]], '#000', 'opacity=".07" transform="translate(4,16)"');
+    // 바닥
+    g += `<defs><linearGradient id="floorG" x1="0" y1="0" x2=".35" y2="1">
+      <stop offset="0" stop-color="#f7e4c8"/><stop offset=".55" stop-color="#f0d6b4"/><stop offset="1" stop-color="#e8c9a2"/>
+    </linearGradient>
+    <linearGradient id="wallA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#fdf2e2"/></linearGradient>
+    <linearGradient id="wallB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf4e7"/><stop offset="1" stop-color="#f8ebd8"/></linearGradient>
+    <linearGradient id="glassG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7f1f6" stop-opacity=".62"/><stop offset="1" stop-color="#bfe6ee" stop-opacity=".38"/></linearGradient>
+    </defs>`;
+    g += poly([[0, 0], [128, 0], [128, 96], [0, 96]], 'url(#floorG)');
+    // 마루 결
+    for (let y = 8; y < 96; y += 8) g += `<line x1="${P(0, y)[0]}" y1="${P(0, y)[1]}" x2="${P(128, y)[0]}" y2="${P(128, y)[1]}" stroke="#c9a67f" stroke-width="1" opacity=".22"/>`;
+    for (let x = 16; x < 128; x += 16) g += `<line x1="${P(x, 0)[0]}" y1="${P(x, 0)[1]}" x2="${P(x, 96)[0]}" y2="${P(x, 96)[1]}" stroke="#c9a67f" stroke-width="1" opacity=".13"/>`;
+    // 바닥 테두리
+    g += poly([[0, 0], [128, 0], [128, 96], [0, 96]], 'none', 'stroke="#cba986" stroke-width="2.5" opacity=".55"');
+    return g;
+  }
+
+  function buildWalls(H = 26) {
+    let g = '';
+    // 안쪽(뒤) 벽 두 장
+    g += poly([[0, 0, 0], [128, 0, 0], [128, 0, H], [0, 0, H]], 'url(#wallA)');
+    g += poly([[0, 0, 0], [0, 96, 0], [0, 96, H], [0, 0, H]], 'url(#wallB)');
+    // 벽 상단 몰딩
+    g += poly([[0, 0, H], [128, 0, H], [128, 0, H + 1.4], [0, 0, H + 1.4]], '#f3e2cb');
+    g += poly([[0, 0, H], [0, 96, H], [0, 96, H + 1.4], [0, 0, H + 1.4]], '#efdcc3');
+    // 걸레받이
+    g += poly([[0, 0, 0], [128, 0, 0], [128, 0, 1.8], [0, 0, 1.8]], '#f0dcc0');
+    g += poly([[0, 0, 0], [0, 96, 0], [0, 96, 1.8], [0, 0, 1.8]], '#ecd6b8');
+
+    // 창문 (y=0 벽)
+    const wx1 = 62, wx2 = 96, wz1 = 7, wz2 = 20;
+    g += poly([[wx1, 0, wz1], [wx2, 0, wz1], [wx2, 0, wz2], [wx1, 0, wz2]], '#dbf1f7', 'opacity=".95"');
+    g += poly([[wx1, 0, wz1 + 6], [wx2, 0, wz1 + 6], [wx2, 0, wz1 + 7], [wx1, 0, wz1 + 7]], '#ffffff', 'opacity=".7"');
+    g += poly([[wx1 - 0.6, 0, wz1 - 0.6], [wx2 + 0.6, 0, wz1 - 0.6], [wx2 + 0.6, 0, wz1], [wx1 - 0.6, 0, wz1]], '#ffffff');
+    g += poly([[wx1 - 0.6, 0, wz2], [wx2 + 0.6, 0, wz2], [wx2 + 0.6, 0, wz2 + 0.6], [wx1 - 0.6, 0, wz2 + 0.6]], '#ffffff');
+    g += poly([[wx2, 0, wz1 - 0.6], [wx2 + 0.6, 0, wz1 - 0.6], [wx2 + 0.6, 0, wz2 + 0.6], [wx2, 0, wz2 + 0.6]], '#ffffff');
+    g += poly([[wx1 - 0.6, 0, wz1 - 0.6], [wx1, 0, wz1 - 0.6], [wx1, 0, wz2 + 0.6], [wx1 - 0.6, 0, wz2 + 0.6]], '#ffffff');
+    g += poly([[(wx1 + wx2) / 2 - 0.3, 0, wz1], [(wx1 + wx2) / 2 + 0.3, 0, wz1], [(wx1 + wx2) / 2 + 0.3, 0, wz2], [(wx1 + wx2) / 2 - 0.3, 0, wz2]], '#ffffff');
+    // 창가 커튼
+    g += poly([[wx1 - 3.2, 0, wz1 - 2], [wx1 - 1.4, 0, wz1 - 2], [wx1 - 2.0, 0, wz2 + 1.4], [wx1 - 3.8, 0, wz2 + 1.4]], '#ffe6d2', 'opacity=".9"');
+
+    // 액자 2개 (y=0 벽)
+    [[20, 8, 30, 16], [34, 12, 42, 18]].forEach((m, i) => {
+      g += poly([[m[0], 0, m[1]], [m[2], 0, m[1]], [m[2], 0, m[3]], [m[0], 0, m[3]]], i ? '#fff4e2' : '#f7ede0', 'stroke="#dcc4a4" stroke-width="1.4"');
+      g += poly([[m[0] + 1, 0, m[1] + 1], [m[2] - 1, 0, m[1] + 1], [m[2] - 1, 0, m[3] - 1], [m[0] + 1, 0, m[3] - 1]], i ? '#cfe9c4' : '#ffe0c2', 'opacity=".85"');
+    });
+
+    // 액자 (x=0 벽) — 회의실 쪽
+    g += poly([[0, 12, 9], [0, 30, 9], [0, 30, 18], [0, 12, 18]], '#fff4e2', 'stroke="#dcc4a4" stroke-width="1.4"');
+    g += poly([[0, 14, 10.4], [0, 28, 10.4], [0, 28, 16.6], [0, 14, 16.6]], '#cfe3c0', 'opacity=".9"');
+    g += poly([[0, 14, 10.4], [0, 28, 10.4], [0, 28, 12.2], [0, 14, 12.2]], '#e7f2da', 'opacity=".9"');
+    // 벽 선반 (x=0 벽)
+    g += poly([[0, 52, 16], [0, 74, 16], [0, 74, 17], [0, 52, 17]], '#e9d2b2');
+    for (let i = 0; i < 5; i++) {
+      g += poly([[0, 54 + i * 4, 17], [0, 56.2 + i * 4, 17], [0, 56.2 + i * 4, 21], [0, 54 + i * 4, 21]], ['#f9b8b8', '#b9dcc2', '#ffd9a6', '#bcd8f0', '#e0c9f4'][i]);
+    }
+    return g;
+  }
+
+  function buildFurniture() {
+    const items = [];
+    const add = (key, svg) => items.push({ key, svg });
+
+    /* ===== 다용도 회의실 (x 8..52, y 8..44) ===== */
+    add(16, poly([[9, 9], [51, 9], [51, 43], [9, 43]], '#f8f1e5', 'opacity=".95"'));
+    add(16.1, poly([[9, 9], [51, 9], [51, 43], [9, 43]], 'none', 'stroke="#e4d3bd" stroke-width="1.5"'));
+    // 유리벽 (y=8, x 8..52 / x=8, y 8..44)
+    add(17, poly([[8, 8, 0], [52, 8, 0], [52, 8, 17], [8, 8, 17]], 'url(#glassG)', 'stroke="#a9d3dd" stroke-width="1.4"'));
+    add(17, poly([[8, 8, 0], [8, 44, 0], [8, 44, 17], [8, 8, 17]], 'url(#glassG)', 'stroke="#a9d3dd" stroke-width="1.4"'));
+    // 기둥
+    for (const [px, py] of [[8, 8], [52, 8], [8, 44]]) add(px + py, box(px - 0.5, py - 0.5, 1.4, 1.4, 17.4, { top:'#c9b49a', front:'#b19c84', right:'#a38f77' }));
+    // 문 손잡이
+    add(60, `<circle cx="${P(52, 24, 8)[0]}" cy="${P(52, 24, 8)[1]}" r="2" fill="#c9b49a"/>`);
+
+    // 회의 테이블
+    add(36, shadow(30, 26, 11, 0.12));
+    add(36.1, box(19, 20, 22, 12, 1.4, { top:'#fbeedb', front:'#e5cda9', right:'#dcc29c' }, 3.6));
+    add(36.2, box(20.2, 21.2, 2.4, 2.4, 3.6, { top:'#e7d0ae', front:'#d5bc98', right:'#cbb18d' }));
+    add(36.3, box(37.4, 28.4, 2.4, 2.4, 3.6, { top:'#e7d0ae', front:'#d5bc98', right:'#cbb18d' }));
+    add(36.4, plant(30, 26, 0.5));
+    // 노트북/서류
+    add(37, box(23, 23, 5, 3.4, 0.5, { top:'#ffffff', front:'#f1e6d4', right:'#e8dcc8' }, 5.1));
+    add(37.1, box(33, 27, 4, 3, 0.4, { top:'#cfe9f7', front:'#bcdcee', right:'#b0d3e7' }, 5.0));
+    // 의자 6개
+    for (const x of [23, 30.4, 37]) add(36 + x, chair(x, 16.6));
+    for (const x of [23, 30.4, 37]) add(58 + x, chair(x, 33.4));
+
+    /* ===== 오픈형 사무실 (x 58..124, y 8..48) ===== */
+    add(70, poly([[60, 11], [122, 11], [122, 40], [60, 40]], '#f8e8d6', 'opacity=".7"'));
+    add(70.1, poly([[60, 11], [122, 11], [122, 40], [60, 40]], 'none', 'stroke="#eed9be" stroke-width="1.5"'));
+    const deskX = [63, 85, 107];
+    deskX.forEach((dx, i) => {
+      add(70 + dx, chair(dx + 6.4, 21.6));
+      add(72 + dx, desk(dx, 12, 16, 8));
+      add(90 + dx, monitor(dx + 4.7, 13.6));
+      add(93 + dx, box(dx + 12.6, 16.4, 2.2, 2.2, 0.6, { top:['#f8bdc6','#c6e6f7','#ffe3ab'][i], front:'#efdcc0', right:'#e6d2b4' }, 5.7));
+    });
+    // 프린터 / 서류함
+    add(140, box(114, 43, 6, 4.4, 5.2, { top:'#e7eef2', front:'#cddbe2', right:'#c0cfd7' }));
+    add(141, box(115, 43.6, 3.6, 1.6, 0.8, { top:'#ffffff', front:'#eef4f7', right:'#e6edf1' }, 5.2));
+    add(142, plantTall(120, 46.4, 0.85));
+
+    /* ===== 셀프카페 (x 6..46, y 54..88) ===== */
+    add(60, poly([[7, 54], [45, 54], [45, 88], [7, 88]], '#f6e9d8', 'opacity=".62"'));
+    // 카운터
+    add(66, shadow(21, 59, 8, 0.1));
+    add(66.1, box(8, 55, 26, 6, 6, { top:'#fbe6cd', front:'#e7c8a6', right:'#dcbb96' }));
+    add(66.2, poly([[8.6, 55.2, 4.4], [33.4, 55.2, 4.4], [33.4, 55.2, 4.9], [8.6, 55.2, 4.9]], '#d9b992'));
+    // 커피머신
+    add(70, box(10, 55.8, 6, 4.2, 5.4, { top:'#4d5560', front:'#3b434d', right:'#333b44' }, 6));
+    add(70.1, box(10.6, 55.9, 4.8, 0.6, 1.6, { top:'#7fe3f0', front:'#59c6d6', right:'#4bb4c4' }, 8.4));
+    add(70.2, box(11.2, 59.2, 1.4, 0.9, 0.9, { top:'#fff', front:'#eee', right:'#e6e6e6' }, 6));
+    // 머그컵들
+    for (let i = 0; i < 4; i++) add(71 + i, cyl(19.4 + i * 1.6, 57.6, 0.75, 1.1, { top:['#ffd9c2','#cdf0ff','#ffe8a8','#e7d6ff'][i], front:'#f4ede4' }, 6));
+    // 메뉴보드
+    add(74, poly([[35, 55, 7], [43, 55, 7], [43, 55, 15], [35, 55, 15]], '#f6f1e6', 'stroke="#d9c3a4" stroke-width="1.3"'));
+    add(74.1, poly([[36, 55, 8], [42, 55, 8], [42, 55, 9], [36, 55, 9]], '#c98a56', 'opacity=".55"'));
+    add(74.2, poly([[36, 55, 10.4], [41, 55, 10.4], [41, 55, 11.1], [36, 55, 11.1]], '#b9a894', 'opacity=".6"'));
+    add(74.3, poly([[36, 55, 12.4], [40, 55, 12.4], [40, 55, 13.1], [36, 55, 13.1]], '#b9a894', 'opacity=".6"'));
+    // 테이블 + 의자
+    add(96, shadow(33, 74, 6, 0.1));
+    add(96.1, cyl(33, 74, 6, 4, { top:'#fdf1de', front:'#e9d2b2' }));
+    add(96.2, cyl(33, 74, 0.8, 3.6, { top:'#dcc3a2', front:'#cbb08d' }, 0));
+    add(97, cyl(31.4, 72.4, 0.9, 1.2, { top:'#ffd7c0', front:'#f1e3d2' }, 4));
+    add(95, cyl(27.4, 81, 2.6, 3.4, { top:'#e9dcc8', front:'#d8c6ab' }));
+    add(95.1, cyl(40.4, 79.4, 2.6, 3.4, { top:'#e9dcc8', front:'#d8c6ab' }));
+    add(150, plantTall(10, 84, 1.25));
+
+    /* ===== 라운지 (x 58..120, y 56..88) ===== */
+    add(120, poly([[59, 56], [118, 56], [118, 87], [59, 87]], '#f5e7d4', 'opacity=".65"'));
+    add(120.1, `<ellipse cx="${P(86, 74, 0.1)[0]}" cy="${P(86, 74, 0.1)[1]}" rx="${13 * S * 1.15}" ry="${13 * S * 0.62}" fill="#efdcc3" opacity=".8"/>`);
+    // 소파
+    add(130, shadow(71, 64, 11, 0.1));
+    add(130.1, box(60, 60, 22, 7.4, 3.4, { top:'#f7e2cd', front:'#e8cbae', right:'#dcbd9d' }));
+    add(130.2, box(60, 58, 22, 2.6, 8.4, { top:'#f9e8d6', front:'#e9cdb0', right:'#ddbf9f' }));
+    add(130.3, box(60, 60.2, 2.4, 7, 6.2, { top:'#f9e8d6', front:'#e9cdb0', right:'#ddbf9f' }));
+    add(130.4, box(79.6, 60.2, 2.4, 7, 6.2, { top:'#f9e8d6', front:'#e9cdb0', right:'#ddbf9f' }));
+    // 쿠션
+    add(131, box(63, 60.6, 6, 5.6, 1.6, { top:'#ffd9c8', front:'#f8c4ae', right:'#f2b9a1' }, 3.4));
+    add(131.1, box(72, 60.6, 6, 5.6, 1.6, { top:'#cfe9df', front:'#b6dccd', right:'#a9d3c3' }, 3.4));
+    // 커피 테이블
+    add(136, cyl(88, 74, 5.4, 3.2, { top:'#fdf2e0', front:'#e6cfae' }));
+    add(136.1, cyl(88, 74, 0.9, 3.2, { top:'#dcc3a2', front:'#cbb08d' }));
+    add(136.2, box(86, 72.6, 2.4, 1.8, 0.5, { top:'#ffe3d0', front:'#f2d9c4', right:'#ecd1ba' }, 3.7));
+    // 책장
+    add(150, shadow(107.5, 67, 4, 0.1));
+    add(150.1, box(104, 58, 7, 18, 14, { top:'#f6e4cc', front:'#e3c9a8', right:'#d7bb96' }));
+    for (let s = 0; s < 3; s++) {
+      add(150.2 + s, poly([[104, 58, 3.4 + s * 4.2], [104, 76, 3.4 + s * 4.2], [104, 76, 3.9 + s * 4.2], [104, 58, 3.9 + s * 4.2]], '#c9ab84'));
+      for (let b = 0; b < 7; b++) {
+        const col = ['#f6b8b8', '#b8dcc4', '#ffd9a0', '#bcd8f0', '#e0c9f4', '#f7c9a8', '#c8e8d8'][(b + s) % 7];
+        add(150.3 + s + b / 10, poly([[104, 59.4 + b * 2.3, 3.9 + s * 4.2], [104, 61.2 + b * 2.3, 3.9 + s * 4.2], [104, 61.2 + b * 2.3, 6.6 + s * 4.2], [104, 59.4 + b * 2.3, 6.6 + s * 4.2]], col));
+      }
+    }
+    // 스탠드
+    add(160, cyl(114, 70, 1.9, 0.7, { top:'#e9d6bb', front:'#d6bf9f' }));
+    add(160.1, `<rect x="${+P(114, 70, 4)[0] - 0.8}" y="${+P(114, 70, 4)[1]}" width="1.6" height="${8 * S}" fill="#cbb08d"/>`);
+    add(160.2, `<path d="M${+P(114, 70, 12)[0] - 13},${+P(114, 70, 12)[1]} L${+P(114, 70, 12)[0] + 13},${+P(114, 70, 12)[1]} L${+P(114, 70, 12)[0] + 8},${+P(114, 70, 12)[1] - 14} L${+P(114, 70, 12)[0] - 8},${+P(114, 70, 12)[1] - 14} Z" fill="#ffe6b8" stroke="#e8c98c" stroke-width="1.2"/>`);
+    add(161, plantTall(64, 84, 1.1));
+    add(162, plantTall(112, 85, 0.95));
+
+    // 화분 몇 개 (복도/모서리)
+    add(200, plantTall(54, 4, 1.2));
+    add(201, plantTall(2, 92, 1.15));
+    add(202, plantTall(126, 94, 1.0));
+
+    return items.sort((a, b) => a.key - b.key).map(i => i.svg).join('');
+  }
+
+  /* 구역 이름표 */
+  function buildZoneTags() {
+    const tags = [
+      { t:'오픈형 사무실', x:70, y:6.5, ico:'💻', col:'#2f9fb5' },
+      { t:'다용도 회의실', x:12, y:6.5, ico:'🪑', col:'#b07a3f' },
+      { t:'셀프카페',     x:10, y:51,  ico:'☕', col:'#a2622f' },
+      { t:'라운지',       x:62, y:52,  ico:'🛋️', col:'#8a6bb8' }
+    ];
+    return tags.map(z => {
+      const [sx, sy] = P(z.x, z.y, 0);
+      const w = z.t.length * 12.4 + 42;
+      return `<g class="zlabel">
+        <rect x="${+sx - w / 2}" y="${+sy - 15}" width="${w}" height="27" rx="13.5" fill="#fffdf8" opacity=".94" stroke="#f0e1cb" stroke-width="1.2"/>
+        <circle cx="${+sx - w / 2 + 15}" cy="${+sy - 1.5}" r="3.6" fill="${z.col}"/>
+        <text x="${+sx + 4}" y="${+sy + 4}" text-anchor="middle" font-size="12.5" fill="#7a6350">${z.t}</text>
+      </g>`;
+    }).join('');
+  }
+
+  /* =========================================================
+     캐릭터
+     ========================================================= */
+  function charMarkup(c) {
+    const t = c.theme;
+    return `
+    <g id="char-${c.id}" class="char" style="cursor:pointer">
+      <ellipse id="sh-${c.id}" cx="0" cy="3" rx="21" ry="7.5" fill="#6b4a2b" opacity=".16"/>
+      <g id="body-${c.id}" class="cb">
+        <circle cx="0" cy="-38" r="40" fill="url(#glow-${c.id})" opacity=".8"/>
+        <ellipse cx="-13.5" cy="-60" rx="7.6" ry="6.6" fill="${t.ear}" stroke="#e6b98c" stroke-width=".6" opacity=".95"/>
+        <ellipse cx="13.5" cy="-60" rx="7.6" ry="6.6" fill="${t.ear}" stroke="#e6b98c" stroke-width=".6" opacity=".95"/>
+        <path d="M-1,-66 C-6,-74 -4,-78 1,-80 C2,-74 4,-71 3,-66 Z" fill="#8fce7f" stroke="#76b768" stroke-width=".7"/>
+        <ellipse id="armL-${c.id}" cx="-21.5" cy="-30" rx="5.6" ry="8.6" fill="${t.body}" opacity=".98"/>
+        <ellipse id="armR-${c.id}" cx="21.5" cy="-30" rx="5.6" ry="8.6" fill="${t.body}" opacity=".98"/>
+        <path d="M0,-64 C17.5,-64 23,-52 23,-38 C23,-16 14,-6 0,-6 C-14,-6 -23,-16 -23,-38 C-23,-52 -17.5,-64 0,-64 Z"
+              fill="url(#body-${c.id})" stroke="#8f7a5e" stroke-width=".7" stroke-opacity=".22"/>
+        <ellipse cx="0" cy="-23" rx="12.5" ry="9.5" fill="#ffffff" opacity=".38"/>
+        <ellipse cx="-13.4" cy="-31" rx="4.4" ry="2.7" fill="#ff9b9b" opacity=".45"/>
+        <ellipse cx="13.4" cy="-31" rx="4.4" ry="2.7" fill="#ff9b9b" opacity=".45"/>
+        <ellipse cx="-7.4" cy="-42" rx="4.5" ry="5.4" fill="#33424e"/>
+        <ellipse cx="7.4" cy="-42" rx="4.5" ry="5.4" fill="#33424e"/>
+        <circle cx="-5.9" cy="-44" r="1.7" fill="#fff"/>
+        <circle cx="8.9" cy="-44" r="1.7" fill="#fff"/>
+        <path d="M-4.2,-32.5 Q0,-28.8 4.2,-32.5" fill="none" stroke="${t.mouth}" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="-19" cy="-9" rx="5" ry="3.4" fill="${t.body2}"/>
+        <ellipse cx="19" cy="-9" rx="5" ry="3.4" fill="${t.body2}"/>
+      </g>
+      <text class="c-name" x="0" y="24" text-anchor="middle">${c.short}</text>
+      <g id="bub-${c.id}" class="bubble" transform="translate(0,-82)">
+        <rect id="bubr-${c.id}" x="-40" y="-27" width="80" height="29" rx="14.5" fill="#fffdf8" stroke="#ecdac2" stroke-width="1.3"/>
+        <path id="bubt-${c.id}" d="M-5.5,-0.5 L0,8 L5.5,-0.5 Z" fill="#fffdf8" stroke="#ecdac2" stroke-width="1.3"/>
+        <text id="bubtx-${c.id}" x="0" y="-7" text-anchor="middle" font-size="12.5" fill="#6b5642">·</text>
+      </g>
+    </g>`;
+  }
+
+  function defsMarkup() {
+    return CHARS.map(c => {
+      const t = c.theme;
+      return `
+      <radialGradient id="glow-${c.id}" cx="50%" cy="42%" r="50%">
+        <stop offset="55%" stop-color="${t.glow}" stop-opacity=".0"/>
+        <stop offset="100%" stop-color="${t.glow}" stop-opacity=".38"/>
+      </radialGradient>
+      <radialGradient id="body-${c.id}" cx="38%" cy="26%" r="78%">
+        <stop offset="0" stop-color="${t.body2}"/><stop offset="55%" stop-color="${t.body}"/><stop offset="100%" stop-color="${t.body}"/>
+      </radialGradient>`;
+    }).join('');
+  }
+
+  /* =========================================================
+     렌더 · 이동
+     ========================================================= */
+  function buildScene() {
+    const svg = document.getElementById('scene');
+    svg.innerHTML = `<defs>${defsMarkup()}</defs>`
+      + buildFloor() + buildWalls() + buildFurniture()
+      + `<g id="charLayer">${CHARS.map(charMarkup).join('')}</g>`
+      + buildZoneTags();
+    document.getElementById('charLayer').style.pointerEvents = 'none';
+
+    CHARS.forEach(c => {
+      c.x = 0; c.y = 0; c.tx = 0; c.ty = 0;
+      c.walking = false; c.phase = Math.random() * 6.28; c.face = 1;
+      c.bubbleText = ZONES.office.status; c.bubbleUntil = 0;
+      c.zone = 'office'; c.status = '업무 중';
+      nodes[c.id] = {
+        root: document.getElementById('char-' + c.id),
+        body: document.getElementById('body-' + c.id),
+        shadow: document.getElementById('sh-' + c.id),
+        armL: document.getElementById('armL-' + c.id),
+        armR: document.getElementById('armR-' + c.id),
+        bubble: document.getElementById('bub-' + c.id),
+        bubRect: document.getElementById('bubr-' + c.id),
+        bubText: document.getElementById('bubtx-' + c.id)
+      };
+      nodes[c.id].root.addEventListener('click', () => selectMe(c.id));
+    });
+
+    // 저장된 위치 복원
+    const saved = store.get('po.chars', null);
+    CHARS.forEach((c, i) => {
+      const s = saved && saved[c.id];
+      if (s) { c.zone = s.zone in ZONES ? s.zone : 'office'; c.status = s.status || ZONES[c.zone].status; }
+      const spot = seatFor(c, i);
+      c.x = spot[0]; c.y = spot[1]; c.tx = spot[0]; c.ty = spot[1];
+      place(c);
+      setBubble(c, c.status, 0);
+    });
+  }
+
+  function seatFor(c, i) {
+    const zoneKey = c.zone in ZONES ? c.zone : 'office';
+    const spots = SEATS[zoneKey];
+    return spots[CHARS.indexOf(c) % spots.length];
+  }
+
+  function place(c) {
+    const [sx, sy] = P(c.x, c.y, 0);
+    nodes[c.id].root.setAttribute('transform', `translate(${sx},${sy})`);
+    const depth = c.x + c.y;
+    nodes[c.id].root.parentNode && (nodes[c.id].root.style.zIndex = depth);
+    // 깊이 순서
+    nodes[c.id].root.setAttribute('data-depth', depth.toFixed(1));
+  }
+
+  function setBubble(c, text, seconds = 0, big = false) {
+    const n = nodes[c.id];
+    if (!n) return;
+    n.bubText.textContent = text;
+    const len = Math.max(26, n.bubText.getComputedTextLength() + 22);
+    n.bubRect.setAttribute('x', -len / 2);
+    n.bubRect.setAttribute('width', len);
+    n.bubble.classList.add('on');
+    n.bubRect.setAttribute('fill', big ? '#fff7ea' : '#fffdf8');
+    c.bubbleUntil = seconds ? performance.now() + seconds * 1000 : 0;
+    c.bubbleHold = text;
+  }
+
+  function hideBubble(c) {
+    const n = nodes[c.id];
+    if (n) n.bubble.classList.remove('on');
+  }
+
+  function moveTo(c, x, y, status) {
+    c.tx = x; c.ty = y;
+    if (status) { c.status = status; setBubble(c, status); }
+    c.holdUntil = 0;
+    c.walking = true;
+  }
+
+  function moveToZone(c, zoneKey, status) {
+    if (!ZONES[zoneKey]) return;
+    const spots = SEATS[zoneKey];
+    const idx = CHARS.indexOf(c) % spots.length;
+    const spot = spots[idx];
+    c.zone = zoneKey;
+    moveTo(c, spot[0], spot[1], status || ZONES[zoneKey].status);
+    saveChars();
+  }
+
+  function saveChars() {
+    const o = {};
+    CHARS.forEach(c => o[c.id] = { zone: c.zone, status: c.status, x: +c.x.toFixed(2), y: +c.y.toFixed(2) });
+    store.set('po.chars', o);
+  }
+
+  /* 애니메이션 루프 */
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastFrame) / 1000);
+    lastFrame = now;
+    CHARS.forEach(c => {
+      const n = nodes[c.id];
+      if (!n) return;
+      const dx = c.tx - c.x, dy = c.ty - c.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 0.12) {
+        const speed = 7.2; // plan units / sec
+        const step = Math.min(dist, speed * dt);
+        c.x += dx / dist * step;
+        c.y += dy / dist * step;
+        c.walking = true;
+        const screenDx = (dx - dy);
+        if (Math.abs(screenDx) > 0.05) c.face = screenDx < 0 ? -1 : 1;
+      } else {
+        c.x = c.tx; c.y = c.ty;
+        c.walking = false;
+      }
+      c.phase += dt * (c.walking ? 11 : 2.2);
+      const bob = c.walking ? -Math.abs(Math.sin(c.phase)) * 4.2 : Math.sin(c.phase) * 1.1;
+      const squash = c.walking ? 1 + Math.sin(c.phase * 2) * 0.035 : 1 + Math.sin(c.phase) * 0.012;
+      n.body.setAttribute('transform', `translate(0,${bob.toFixed(2)}) scale(${(c.face * squash).toFixed(3)},${(1 / squash).toFixed(3)})`);
+      n.armL.setAttribute('transform', `rotate(${(c.walking ? Math.sin(c.phase) * 26 : Math.sin(c.phase * .9) * 5).toFixed(1)} -21.5 -30)`);
+      n.armR.setAttribute('transform', `rotate(${(c.walking ? -Math.sin(c.phase) * 26 : -Math.sin(c.phase * .9) * 5).toFixed(1)} 21.5 -30)`);
+      n.shadow.setAttribute('opacity', c.walking ? 0.11 : 0.17);
+      n.root.setAttribute('transform', `translate(${P(c.x, c.y, 0)[0]},${P(c.x, c.y, 0)[1]})`);
+      // 말풍선 되돌리기
+      if (c.bubbleUntil && now > c.bubbleUntil) {
+        c.bubbleUntil = 0;
+        setBubble(c, c.status, 0);
+      }
+    });
+    // 데모 자율 모션
+    if (state.motion && !state.meeting) {
+      wanderTimer -= dt;
+      if (wanderTimer <= 0) {
+        wanderTimer = 7 + Math.random() * 8;
+        const idle = CHARS.filter(c => !c.walking && (!c.remoteUntil || now > c.remoteUntil));
+        if (idle.length) {
+          const c = idle[Math.floor(Math.random() * idle.length)];
+          const pool = Object.keys(ZONES).filter(z => z !== 'meeting' && z !== c.zone);
+          const z = pool[Math.floor(Math.random() * pool.length)];
+          moveToZone(c, z, ZONES[z].status);
+        }
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* =========================================================
+     패널
+     ========================================================= */
+  function buildPanel() {
+    const meRow = document.getElementById('meRow');
+    meRow.innerHTML = CHARS.map(c => `
+      <button class="me" data-id="${c.id}" title="${c.name} · ${c.owner} 님의 피클">
+        <span class="face" style="background:radial-gradient(circle at 35% 30%, ${c.theme.body2}, ${c.theme.body})"></span>
+        <span class="nm">${c.short}</span>
+        <span class="ow">${c.owner}</span>
+      </button>`).join('');
+    meRow.querySelectorAll('.me').forEach(b => b.addEventListener('click', () => selectMe(b.dataset.id)));
+
+    const zg = document.getElementById('zoneGrid');
+    zg.innerHTML = Object.entries(ZONES).map(([k, z]) => `
+      <button class="zbtn" data-zone="${k}"><span class="ico">${z.icon}</span><span>${z.name}</span></button>`).join('');
+    zg.querySelectorAll('.zbtn').forEach(b => b.addEventListener('click', () => {
+      const c = myChar();
+      moveToZone(c, b.dataset.zone);
+      publishState(c);
+      flashZone(b);
+      hideMe();
+    }));
+
+    const sc = document.getElementById('statusChips');
+    sc.innerHTML = STATUS_CHIPS.map(s => `<button class="chip" type="button">${s}</button>`).join('');
+    sc.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => applyStatus(b.textContent)));
+
+    document.getElementById('statusForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = document.getElementById('statusInput').value.trim();
+      if (v) { applyStatus(v); document.getElementById('statusInput').value = ''; }
+    });
+
+    document.getElementById('chatForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      sendMessage(text);
+    });
+
+    document.getElementById('meetBtn').addEventListener('click', () => toggleMeeting());
+    document.getElementById('motionBtn').addEventListener('click', toggleMotion);
+    document.getElementById('settingsBtn').addEventListener('click', openSettings);
+    document.getElementById('sbSave').addEventListener('click', saveSettings);
+    document.getElementById('sbClear').addEventListener('click', clearSettings);
+    document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeSettings(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSettings(); });
+
+    updateMeUI();
+    updateMotionBtn();
+  }
+
+  function myChar() { return CHARS.find(c => c.id === state.myId) || CHARS[0]; }
+
+  function selectMe(id) {
+    if (!CHARS.some(c => c.id === id)) return;
+    state.myId = id;
+    store.set('po.myId', id);
+    updateMeUI();
+    const c = myChar();
+    setBubble(c, `저 여기 있어요! · ${c.status}`, 4, true);
+    if (state.supabase && state.channel) state.channel.track({ char: id, at: Date.now() });
+  }
+
+  function updateMeUI() {
+    document.querySelectorAll('.me').forEach(b => b.classList.toggle('on', b.dataset.id === state.myId));
+    document.getElementById('statusInput').placeholder = `${myChar().short}의 상태 (예: 클립 편집 중)`;
+  }
+
+  function hideMe() {
+    // 이동 직후엔 상태 말풍선만 남긴다
+    const c = myChar();
+    setBubble(c, c.status);
+  }
+
+  function flashZone(btn) {
+    document.querySelectorAll('.zbtn').forEach(b => b.classList.toggle('on', b === btn));
+    setTimeout(() => btn.classList.remove('on'), 1200);
+  }
+
+  function applyStatus(text) {
+    const c = myChar();
+    c.status = text;
+    setBubble(c, text, 0);
+    saveChars();
+    publishState(c);
+    toast('상태 변경', `${c.short} · ${text}`);
+  }
+
+  function toggleMotion() {
+    state.motion = !state.motion;
+    store.set('po.motion', state.motion);
+    updateMotionBtn();
+  }
+  function updateMotionBtn() {
+    const b = document.getElementById('motionBtn');
+    b.classList.toggle('on', state.motion);
+    b.textContent = state.motion ? '🎬 모션 ON' : '⏸ 모션 OFF';
+  }
+
+  /* =========================================================
+     회의
+     ========================================================= */
+  function toggleMeeting() { state.meeting ? endMeeting(true) : summonMeeting(true); }
+
+  function summonMeeting(broadcastIt) {
+    state.meeting = true;
+    CHARS.forEach((c, i) => moveTo(c, SEATS.meeting[i][0], SEATS.meeting[i][1], '회의 중'));
+    CHARS.forEach(c => c.zone = 'meeting');
+    saveChars();
+    const btn = document.getElementById('meetBtn');
+    btn.textContent = '🍵 회의 종료'; btn.classList.add('on');
+    addSystemMessage('📢 회의가 소집되었습니다 · 세 피클이 회의실로 총총');
+    toast('📢 회의 소집!', '전원 회의실로 이동 중이에요');
+    publishAllStates();
+    if (broadcastIt) broadcast({ type: 'meeting', on: true });
+  }
+
+  function endMeeting(broadcastIt) {
+    state.meeting = false;
+    CHARS.forEach((c, i) => {
+      c.zone = 'office';
+      moveTo(c, SEATS.office[i][0], SEATS.office[i][1], '업무 중');
+    });
+    saveChars();
+    const btn = document.getElementById('meetBtn');
+    btn.textContent = '📢 회의 소집'; btn.classList.remove('on');
+    addSystemMessage('🍵 회의를 마쳤어요 · 각자 자리로 복귀');
+    toast('회의 종료', '모두 자리로 돌아갑니다');
+    publishAllStates();
+    if (broadcastIt) broadcast({ type: 'meeting', on: false });
+  }
+
+  /* =========================================================
+     채팅
+     ========================================================= */
+  const logEl = () => document.getElementById('chatLog');
+
+  function addMessage(name, text, charId, remote = false) {
+    const el = document.createElement('div');
+    el.className = 'msg' + (charId === state.myId ? ' mine' : '');
+    const c = CHARS.find(x => x.id === charId);
+    const col = c ? c.theme.body : '#d8c7ae';
+    const who = document.createElement('div');
+    who.className = 'who';
+    who.innerHTML = `<i style="background:${col}"></i>`;
+    who.appendChild(document.createTextNode(name + ' · ' + timeNow()));
+    const body = document.createElement('div');
+    body.textContent = text;
+    el.appendChild(who); el.appendChild(body);
+    logEl().appendChild(el);
+    logEl().scrollTop = logEl().scrollHeight;
+    while (logEl().children.length > 120) logEl().removeChild(logEl().firstChild);
+  }
+
+  function addSystemMessage(text) {
+    const el = document.createElement('div');
+    el.className = 'msg sys';
+    el.textContent = text;
+    logEl().appendChild(el);
+    logEl().scrollTop = logEl().scrollHeight;
+  }
+
+  function timeNow() {
+    const d = new Date();
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+
+  function sendMessage(text) {
+    const c = myChar();
+    addMessage(c.short, text, c.id);
+    setBubble(c, text.length > 22 ? text.slice(0, 21) + '…' : text, 8, true);
+    hop(c);
+    if (state.supabase) {
+      state.supabase.from('office_messages').insert({
+        sender_id: c.id, sender_name: c.short, body: text
+      }).then(({ error }) => { if (error) console.warn(error.message); });
+    } else {
+      broadcast({ type: 'msg', id: c.id, name: c.short, body: text });
+    }
+  }
+
+  function hop(c) {
+    const n = nodes[c.id];
+    if (!n) return;
+    n.root.style.transition = 'none';
+    setTimeout(() => { n.root.style.transition = ''; }, 30);
+  }
+
+  /* =========================================================
+     실시간 동기화 (Supabase / 로컬 BroadcastChannel)
+     ========================================================= */
+  let bc = null;
+  try { if ('BroadcastChannel' in window) bc = new BroadcastChannel('pickle-office'); } catch (e) {}
+
+  function broadcast(payload) {
+    if (bc) { try { bc.postMessage({ ...payload, from: clientId }); } catch (e) {} }
+  }
+
+  function onLocalSync(msg) {
+    if (!msg || msg.from === clientId) return;
+    if (msg.type === 'state') applyRemoteState(msg);
+    else if (msg.type === 'msg') {
+      addMessage(msg.name, msg.body, msg.id, true);
+      const c = CHARS.find(x => x.id === msg.id);
+      if (c) setBubble(c, msg.body.length > 22 ? msg.body.slice(0, 21) + '…' : msg.body, 8, true);
+    } else if (msg.type === 'meeting') {
+      msg.on ? summonMeeting(false) : endMeeting(false);
+    } else if (msg.type === 'hello') {
+      CHARS.forEach(c => broadcast({ type: 'state', id: c.id, zone: c.zone, status: c.status, x: c.x, y: c.y }));
+    }
+  }
+  if (bc) bc.onmessage = e => onLocalSync(e.data);
+
+  function applyRemoteState(row) {
+    const c = CHARS.find(x => x.id === row.id);
+    if (!c || row.id === state.myId) return;
+    c.remoteUntil = performance.now() + 60000;
+    const zone = row.zone in ZONES ? row.zone : c.zone;
+    if (typeof row.x === 'number' && typeof row.y === 'number') {
+      c.zone = zone; c.status = row.status || ZONES[zone].status;
+      moveTo(c, row.x, row.y, c.status);
+    } else if (zone) {
+      moveToZone(c, zone, row.status);
+    }
+  }
+
+  async function publishState(c) {
+    saveChars();
+    if (state.supabase) {
+      const { error } = await state.supabase.from('pickle_states').upsert({
+        id: c.id, name: c.name, owner: c.owner, zone: c.zone, status: c.status,
+        x: +c.x.toFixed(2), y: +c.y.toFixed(2), updated_at: new Date().toISOString()
+      });
+      if (error) console.warn('[pickle-office] state', error.message);
+    } else {
+      broadcast({ type: 'state', id: c.id, zone: c.zone, status: c.status, x: c.x, y: c.y });
+    }
+  }
+  function publishAllStates() { CHARS.forEach(c => publishState(c)); }
+
+  function setConn(kind, text) {
+    const chip = document.getElementById('connChip');
+    chip.className = 'conn ' + kind;
+    document.getElementById('connText').textContent = text;
+  }
+
+  /* ---------- Supabase ---------- */
+  async function connectSupabase(url, key, quiet = false) {
+    setConn('demo', '연결 중…');
+    try {
+      if (!window.__sbModule) {
+        window.__sbModule = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+      }
+      const { createClient } = window.__sbModule;
+      const sb = createClient(url, key);
+      state.supabase = sb;
+
+      const { data: rows, error: e1 } = await sb.from('pickle_states').select('*');
+      if (e1) throw e1;
+      (rows || []).forEach(r => {
+        const c = CHARS.find(x => x.id === r.id);
+        if (!c) return;
+        c.zone = r.zone in ZONES ? r.zone : c.zone;
+        c.status = r.status || ZONES[c.zone].status;
+        if (typeof r.x === 'number' && typeof r.y === 'number') { c.x = r.x; c.y = r.y; c.tx = r.x; c.ty = r.y; }
+        setBubble(c, c.status);
+      });
+
+      const { data: msgs } = await sb.from('office_messages').select('*').order('created_at', { ascending: false }).limit(40);
+      logEl().innerHTML = '';
+      (msgs || []).reverse().forEach(m => addMessage(m.sender_name, m.body, m.sender_id, true));
+      addSystemMessage('🔗 실시간 DB에 연결됐어요 · 세 사람이 같이 쓰는 중');
+
+      const ch = sb.channel('pickle-office', { config: { presence: { key: clientId } } });
+      state.channel = ch;
+      ch.on('postgres_changes', { event: '*', schema: 'public', table: 'pickle_states' }, p => {
+        if (p.new) applyRemoteState(p.new);
+      })
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'office_messages' }, p => {
+        const m = p.new;
+        if (!m || m.sender_id === state.myId) return;
+        addMessage(m.sender_name, m.body, m.sender_id, true);
+        const c = CHARS.find(x => x.id === m.sender_id);
+        if (c) setBubble(c, m.body.length > 22 ? m.body.slice(0, 21) + '…' : m.body, 8, true);
+      })
+      .on('presence', { event: 'sync' }, () => {
+        const st = ch.presenceState();
+        const n = Object.keys(st).length;
+        state.peers = n;
+        setConn('live', n > 1 ? `실시간 연결 · ${n}명 접속` : '실시간 연결됨');
+      })
+      .subscribe(async status => {
+        if (status === 'SUBSCRIBED') {
+          await ch.track({ char: state.myId, at: Date.now() });
+          setConn('live', '실시간 연결됨');
+          state.remote = true;
+          publishAllStates();
+        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+          setConn('error', '연결 오류 · 로컬 모드로 동작');
+          state.remote = false;
+        }
+      });
+      return true;
+    } catch (err) {
+      console.warn('[pickle-office] supabase', err);
+      state.supabase = null;
+      setConn('error', 'DB 연결 실패 · 데모 모드');
+      if (!quiet) toast('연결 실패', (err && err.message ? err.message : 'URL/key를 확인해 주세요').slice(0, 60));
+      return false;
+    }
+  }
+
+  /* ---------- 설정 UI ---------- */
+  function openSettings() {
+    const cfg = store.get('po.supabase', {}) || {};
+    document.getElementById('sbUrl').value = cfg.url || '';
+    document.getElementById('sbKey').value = cfg.key || '';
+    document.getElementById('modal').classList.add('on');
+  }
+  function closeSettings() { document.getElementById('modal').classList.remove('on'); }
+
+  async function saveSettings() {
+    const url = document.getElementById('sbUrl').value.trim().replace(/\/$/, '');
+    const key = document.getElementById('sbKey').value.trim();
+    if (!url || !key) { toast('입력이 필요해요', 'URL과 anon key를 모두 넣어 주세요'); return; }
+    store.set('po.supabase', { url, key });
+    closeSettings();
+    const ok = await connectSupabase(url, key);
+    toast(ok ? '실시간 DB 연결됨' : '연결하지 못했어요', ok ? '이제 세 사람이 같이 움직여요!' : '주소와 키를 다시 확인해 주세요');
+  }
+  function clearSettings() {
+    store.del('po.supabase');
+    if (state.channel) { try { state.channel.unsubscribe(); } catch (e) {} }
+    state.supabase = null; state.channel = null;
+    closeSettings();
+    setConn('demo', '데모 모드');
+    addSystemMessage('⚙️ 실시간 DB 연결을 해제했어요 · 데모 모드로 동작');
+  }
+
+  /* ---------- toast ---------- */
+  let toastTimer = null;
+  function toast(title, sub) {
+    const t = document.getElementById('toast');
+    t.querySelector('b').textContent = title;
+    t.querySelector('span').textContent = sub || '';
+    t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('on'), 2600);
+  }
+
+  /* =========================================================
+     시작
+     ========================================================= */
+  let booted = false;
+  function boot() {
+    if (booted) return;
+    booted = true;
+    buildScene();
+    buildPanel();
+    requestAnimationFrame(tick);
+
+    addSystemMessage('🏢 합동 비서실에 오셨네요 · 희동&버들&튼튼 · 히로시 · 이보슬 피클이 함께 일해요');
+    broadcast({ type: 'hello' });
+
+    // URL 파라미터 또는 저장된 설정으로 Supabase 연결
+    const qs = new URLSearchParams(location.search);
+    const qUrl = qs.get('sb_url') || qs.get('supabase_url');
+    const qKey = qs.get('sb_key') || qs.get('supabase_key');
+    const cfg = store.get('po.supabase', {}) || {};
+    const url = qUrl || cfg.url, key = qKey || cfg.key;
+    if (url && key) {
+      if (qUrl && qKey) store.set('po.supabase', { url: qUrl, key: qKey });
+      connectSupabase(url, key, true);
+    } else {
+      setConn('demo', '데모 모드');
+    }
+
+    window.addEventListener('resize', () => { CHARS.forEach(c => place(c)); }, { passive: true });
+  }
+
+  document.addEventListener('DOMContentLoaded', boot, { once: true });
+  if (document.readyState === 'interactive' || document.readyState === 'complete') boot();
+})();
+</script>
+</body>
+</html>
