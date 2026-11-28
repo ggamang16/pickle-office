@@ -1283,7 +1283,7 @@
     if (state.supabase) {
       state.supabase.from('office_messages').insert({
         sender_id: c.id, sender_name: c.short, body: text
-      }).then(({ error }) => { if (error) console.warn(error.message); });
+      }).then(({ error }) => { if (error) { console.warn(error.message); toast('전송 실패', '실시간 DB 연결을 확인해 주세요'); } });
     } else {
       broadcast({ type: 'msg', id: c.id, name: c.short, body: text });
     }
