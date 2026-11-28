@@ -90,6 +90,15 @@
   .conn.error .dot{background:#f2766b;box-shadow:0 0 0 3px rgba(242,118,107,.2)}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
 
+  .zoombtn{
+    position:absolute;right:16px;bottom:16px;pointer-events:auto;
+    padding:9px 15px;border-radius:999px;font-size:12px;
+    background:rgba(255,253,247,.9);backdrop-filter:blur(8px);
+    border:1.5px solid rgba(255,255,255,.9);
+    box-shadow:0 10px 22px -14px rgba(120,86,45,.6);transition:.16s;
+  }
+  .zoombtn:hover{transform:translateY(-1px);background:#fff}
+  #scene{transform-origin:0 0;transition:transform .45s cubic-bezier(.22,.9,.3,1);will-change:transform}
   .toast{
     position:absolute;left:50%;top:74px;transform:translate(-50%,-14px);
     padding:13px 22px;border-radius:20px;text-align:center;
@@ -280,6 +289,7 @@
     .brand b{font-size:14px}
     .brand small{display:none}
     .conn{top:11px;right:11px;padding:6px 11px;font-size:10.5px}
+    .zoombtn{right:10px;bottom:10px;padding:7px 12px;font-size:11px}
     .toast{top:58px;padding:10px 16px}
     .toast b{font-size:14px}
     .panel{border-radius:22px}
@@ -309,6 +319,7 @@
         <span><b>합동 비서실</b><small>희동&amp;버들&amp;튼튼 · 히로시 · 이보슬</small></span>
       </div>
       <div class="conn demo" id="connChip"><span class="dot"></span><span id="connText">데모 모드</span></div>
+      <button class="zoombtn" id="zoomBtn" type="button">🔍 확대</button>
       <div class="toast" id="toast"><b></b><span></span></div>
     </div>
   </div>
@@ -812,7 +823,7 @@
   function charMarkup(c) {
     const t = c.theme;
     return `
-    <g id="char-${c.id}" class="char" style="cursor:pointer">
+    <g id="char-${c.id}" class="char" style="cursor:pointer;pointer-events:auto">
       <ellipse id="sh-${c.id}" cx="0" cy="3" rx="20" ry="7" fill="#6b4a2b" opacity=".2"/>
       <g id="body-${c.id}" class="cb">
         <circle cx="0" cy="-36" r="34" fill="url(#glow-${c.id})" opacity=".55"/>
@@ -938,6 +949,7 @@
 
   function moveTo(c, x, y, status) {
     c.tx = x; c.ty = y;
+    if (c.id === state.myId && view.z > 1.05) { view.focusId = c.id; applyView(); }
     if (status) { c.status = status; setBubble(c, status); }
     c.holdUntil = 0;
     c.walking = true;
@@ -1013,6 +1025,36 @@
   }
 
   /* =========================================================
+     화면 확대(모바일에서 피클 따라가기)
+     ========================================================= */
+  const VB_W = 1640, VB_H = 1200;
+  const view = { z: 1, focusId: null };
+
+  function applyView() {
+    const stage = document.getElementById('stage');
+    const svg = document.getElementById('scene');
+    if (!stage || !svg) return;
+    const cw = stage.clientWidth, ch = stage.clientHeight;
+    const fit = Math.min(cw / VB_W, ch / VB_H);
+    const ox = (cw - VB_W * fit) / 2, oy = (ch - VB_H * fit) / 2;
+    const c = view.focusId ? CHARS.find(x => x.id === view.focusId) : myChar();
+    const [sx, sy] = P(c ? c.x : 64, c ? c.y : 48, 0);
+    const px = ox + sx * fit, py = oy + sy * fit;
+    const z = view.z;
+    const tx = cw / 2 - px * z;
+    const ty = ch * 0.46 - py * z;
+    // 확대해도 무대 밖으로 너무 비어 보이지 않게
+    svg.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${z})`;
+    const btn = document.getElementById('zoomBtn');
+    if (btn) btn.textContent = z > 1.05 ? '🗺 전체 보기' : '🔍 확대';
+  }
+
+  function toggleZoom() {
+    view.z = view.z > 1.05 ? 1 : (window.matchMedia('(max-width: 900px)').matches ? 2.1 : 1.7);
+    applyView();
+  }
+
+  /* =========================================================
      패널
      ========================================================= */
   function buildPanel() {
@@ -1058,6 +1100,7 @@
     document.getElementById('meetBtn').addEventListener('click', () => toggleMeeting());
     document.getElementById('motionBtn').addEventListener('click', toggleMotion);
     document.getElementById('settingsBtn').addEventListener('click', openSettings);
+    document.getElementById('zoomBtn').addEventListener('click', toggleZoom);
     document.getElementById('sbSave').addEventListener('click', saveSettings);
     document.getElementById('sbClear').addEventListener('click', clearSettings);
     document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeSettings(); });
@@ -1393,7 +1436,10 @@
       setConn('demo', '데모 모드');
     }
 
-    window.addEventListener('resize', () => { CHARS.forEach(c => place(c)); }, { passive: true });
+    window.addEventListener('resize', () => { CHARS.forEach(c => place(c)); applyView(); }, { passive: true });
+    if (window.matchMedia('(max-width: 900px)').matches) view.z = 2.1;
+    applyView();
+    setTimeout(applyView, 350);
   }
 
   document.addEventListener('DOMContentLoaded', boot, { once: true });
