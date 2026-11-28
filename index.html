@@ -913,6 +913,8 @@
       setBubble(c, c.status, 0);
     });
     sortChars(true);
+    state.meeting = CHARS.filter(c => c.zone === 'meeting').length >= 2;
+    updateMeetBtn();
   }
 
   function seatFor(c, i) {
@@ -1193,13 +1195,19 @@
      ========================================================= */
   function toggleMeeting() { state.meeting ? endMeeting(true) : summonMeeting(true); }
 
+  function updateMeetBtn() {
+    const b = document.getElementById('meetBtn');
+    if (!b) return;
+    b.textContent = state.meeting ? '🍵 회의 종료' : '📢 회의 소집';
+    b.classList.toggle('on', state.meeting);
+  }
+
   function summonMeeting(broadcastIt) {
     state.meeting = true;
     CHARS.forEach((c, i) => moveTo(c, SEATS.meeting[i][0], SEATS.meeting[i][1], '회의 중'));
     CHARS.forEach(c => c.zone = 'meeting');
     saveChars();
-    const btn = document.getElementById('meetBtn');
-    btn.textContent = '🍵 회의 종료'; btn.classList.add('on');
+    updateMeetBtn();
     addSystemMessage('📢 회의가 소집되었습니다 · 세 피클이 회의실로 총총');
     toast('📢 회의 소집!', '전원 회의실로 이동 중이에요');
     publishAllStates();
@@ -1213,8 +1221,7 @@
       moveTo(c, SEATS.office[i][0], SEATS.office[i][1], '업무 중');
     });
     saveChars();
-    const btn = document.getElementById('meetBtn');
-    btn.textContent = '📢 회의 소집'; btn.classList.remove('on');
+    updateMeetBtn();
     addSystemMessage('🍵 회의를 마쳤어요 · 각자 자리로 복귀');
     toast('회의 종료', '모두 자리로 돌아갑니다');
     publishAllStates();
