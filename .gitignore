@@ -1,0 +1,8 @@
+# local preview/dev scratch (not part of the site)
+app.check.js
+bisect.js
+items.js
+preview.js
+itemsvg/
+b*.svg
+scene.svg
