@@ -796,7 +796,7 @@
     add(206.1, box(55.4, 88, 6, 4, 5.6, { top:'#f4e2c8', front:'#e2c8a5', right:'#d6b995' }));
     add(206.2, poly([[55.8, 91.4, 3.4], [61, 91.4, 3.4], [61, 91.4, 3.8], [55.8, 91.4, 3.8]], '#cbab84'));
 
-    return items.sort((a, b) => a.key - b.key).map(i => i.svg).join('');
+    return items.sort((a, b) => a.key - b.key).map(i => `<g class="f" data-d="${i.key}">${i.svg}</g>`).join('');
   }
 
   /* 구역 이름표 */
@@ -881,9 +881,8 @@
     const svg = document.getElementById('scene');
     svg.innerHTML = `<defs>${defsMarkup()}</defs>`
       + buildFloor() + buildWalls() + buildFurniture()
-      + `<g id="charLayer">${CHARS.map(charMarkup).join('')}</g>`
-      + buildZoneTags();
-    document.getElementById('charLayer').style.pointerEvents = 'none';
+      + CHARS.map(charMarkup).join('')
+      + `<g id="labelLayer">${buildZoneTags()}</g>`;
 
     CHARS.forEach(c => {
       c.x = 0; c.y = 0; c.tx = 0; c.ty = 0;
@@ -913,12 +912,33 @@
       place(c);
       setBubble(c, c.status, 0);
     });
+    sortChars(true);
   }
 
   function seatFor(c, i) {
     const zoneKey = c.zone in ZONES ? c.zone : 'office';
     const spots = SEATS[zoneKey];
     return spots[CHARS.indexOf(c) % spots.length];
+  }
+
+  let furnNodes = [];
+  let sortAt = 0;
+  function sortChars(force) {
+    const now = performance.now();
+    if (!force && now < sortAt) return;
+    sortAt = now + 110;
+    if (!furnNodes.length) furnNodes = Array.from(document.querySelectorAll('#scene > g.f'));
+    const labels = document.getElementById('labelLayer');
+    CHARS.forEach(c => {
+      const g = nodes[c.id] && nodes[c.id].root;
+      if (!g) return;
+      const d = c.x + c.y;
+      let ref = labels || null;
+      for (const f of furnNodes) {
+        if (parseFloat(f.dataset.d) > d) { ref = f; break; }
+      }
+      if (g.nextSibling !== ref) document.getElementById('scene').insertBefore(g, ref);
+    });
   }
 
   function place(c) {
@@ -1002,6 +1022,7 @@
       n.armR.setAttribute('transform', `rotate(${(c.walking ? -Math.sin(c.phase) * 26 : -Math.sin(c.phase * .9) * 5).toFixed(1)} 21.5 -30)`);
       n.shadow.setAttribute('opacity', c.walking ? 0.11 : 0.17);
       n.root.setAttribute('transform', `translate(${P(c.x, c.y, 0)[0]},${P(c.x, c.y, 0)[1]})`);
+      if (c.walking) sortChars(false);
       // 말풍선 되돌리기
       if (c.bubbleUntil && now > c.bubbleUntil) {
         c.bubbleUntil = 0;
@@ -1044,6 +1065,12 @@
     const [sx, sy] = P(c ? c.x : 64, c ? c.y : 48, 0);
     const px = ox + sx * fit, py = oy + sy * fit;
     const z = view.z;
+    if (z <= 1.01) {
+      svg.style.transform = 'none';
+      const b0 = document.getElementById('zoomBtn');
+      if (b0) b0.textContent = '🔍 확대';
+      return;
+    }
     const tx = cw / 2 - px * z;
     const ty = ch * 0.46 - py * z;
     // 확대해도 무대 밖으로 너무 비어 보이지 않게
