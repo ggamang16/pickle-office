@@ -1016,7 +1016,9 @@
         const idle = CHARS.filter(c => !c.walking && (!c.remoteUntil || now > c.remoteUntil));
         if (idle.length) {
           const c = idle[Math.floor(Math.random() * idle.length)];
-          const pool = Object.keys(ZONES).filter(z => z !== 'meeting' && z !== c.zone);
+          const taken = new Set(CHARS.filter(o => o !== c).map(o => o.zone));
+          let pool = Object.keys(ZONES).filter(z => z !== 'meeting' && z !== c.zone && !taken.has(z));
+          if (!pool.length) pool = Object.keys(ZONES).filter(z => z !== 'meeting' && z !== c.zone);
           const z = pool[Math.floor(Math.random() * pool.length)];
           moveToZone(c, z, ZONES[z].status);
         }
