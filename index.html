@@ -895,8 +895,9 @@
     CHARS.forEach(c => {
       c.x = 0; c.y = 0; c.tx = 0; c.ty = 0;
       c.walking = false; c.phase = Math.random() * 6.28; c.face = 1;
-      c.bubbleText = ZONES.office.status; c.bubbleUntil = 0;
-      c.zone = 'office'; c.status = '업무 중';
+      c.initialStatus = c.id === 'hiroshi' ? '집중 중' : '업무 중';
+      c.bubbleText = c.initialStatus; c.bubbleUntil = 0;
+      c.zone = 'office'; c.status = c.initialStatus;
       nodes[c.id] = {
         root: document.getElementById('char-' + c.id),
         body: document.getElementById('body-' + c.id),
