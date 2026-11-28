@@ -404,11 +404,11 @@
 
   const CHARS = [
     { id:'heedeung', name:'희동&버들&튼튼', short:'희동&버들', owner:'유림',
-      theme:{ body:'#7ce3f0', body2:'#c6f6fc', ear:'#ffc99b', mouth:'#ff9b53', glow:'#ffab5e', name:'#2f9fb5' } },
+      theme:{ body:'#5ad4e8', body2:'#d8f8fe', body3:'#2ba2ba', ear:'#ffc08a', mouth:'#ff9445', glow:'#ffa657', name:'#2f9fb5' } },
     { id:'hiroshi',  name:'히로시', short:'히로시', owner:'심찬미',
-      theme:{ body:'#cbb7f7', body2:'#e9e0ff', ear:'#ffdca6', mouth:'#ff8f7a', glow:'#b79bff', name:'#7b5fb8' } },
+      theme:{ body:'#b49af0', body2:'#e9e0ff', body3:'#8a6cd8', ear:'#ffd699', mouth:'#ff8672', glow:'#a98cf5', name:'#7b5fb8' } },
     { id:'boseul',   name:'이보슬 피클', short:'이보슬', owner:'이보슬',
-      theme:{ body:'#a8ecc5', body2:'#dcfaea', ear:'#ffd2d2', mouth:'#ff8a9a', glow:'#7fd9a2', name:'#3f9a6f' } }
+      theme:{ body:'#82dfa8', body2:'#d6f9e5', body3:'#45ae76', ear:'#ffc9c9', mouth:'#ff8090', glow:'#6fd096', name:'#3f9a6f' } }
   ];
 
   const SEATS = {
@@ -446,9 +446,10 @@
      ISO 그리기 도우미
      ========================================================= */
   const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const r2 = (n) => Math.round(n * 100) / 100;
   const P = (x, y, z = 0) => [
-    ((x - y) * COS * S + OX).toFixed(1),
-    ((x + y) * 0.5 * S - z * S + OY).toFixed(1)
+    r2((x - y) * COS * S + OX),
+    r2((x + y) * 0.5 * S - z * S + OY)
   ];
   const pt = (x, y, z = 0) => { const p = P(x, y, z); return p[0] + ',' + p[1]; };
 
@@ -478,32 +479,38 @@
     const [sx, sy] = P(cx, cy, 0);
     const s = scale;
     let out = shadow(cx, cy, 2.2 * s, 0.1);
-    out += cyl(cx, cy, 2.1 * s, 2.6 * s, { top:'#f6e2c8', front:'#e2c3a0' });
+    out += cyl(cx, cy, 2.1 * s, 2.6 * s, { top:'#f3d6b4', front:'#dbb48b' });
     const leaves = [
-      [-10 * s, -16 * s, -22, '#79b96b'], [9 * s, -20 * s, 18, '#69ab5c'],
-      [0, -26 * s, 2, '#8ac577'], [-14 * s, -26 * s, -34, '#66a659'], [14 * s, -25 * s, 30, '#8ccd7f']
+      [-10 * s, -16 * s, -22, '#6fb75c'], [9 * s, -20 * s, 18, '#5da24c'],
+      [0, -26 * s, 2, '#82c96c'], [-14 * s, -26 * s, -34, '#579b46'], [14 * s, -25 * s, 30, '#8ed07a']
     ];
     for (const [dx, dy, rot, col] of leaves) {
       out += `<ellipse cx="${+sx + dx}" cy="${+(sy - 18 * s) + dy}" rx="${6.4 * s}" ry="${11 * s}" fill="${col}" transform="rotate(${rot} ${+sx + dx} ${+(sy - 18 * s) + dy})" opacity=".96"/>`;
     }
     return out;
   }
-  function chair(x, y, dir = 1, c = { seat:'#f3e6d2', back:'#e6d3b8' }) {
+  function chair(x, y, dir = 1, c = { seat:'#e6dcc2', back:'#d6c8a8' }) {
     // dir 1: 등받이가 -y 쪽(책상 반대), 캐릭터는 +y
-    let out = shadow(x + 1.6, y + 1.6, 1.8, 0.1);
-    out += box(x, y, 3.2, 3.2, 2.6, { top:c.seat, front:'#d9c3a4', right:'#cfb795' });
-    out += box(x + 0.2, y - 0.6, 3.0, 0.9, 4.6, { top:c.back, front:c.back, right:'#d4bd9c' });
+    let out = shadow(x + 1.7, y + 1.7, 1.9, 0.12);
+    // 다리
+    for (const [lx, ly] of [[x + 0.3, y + 0.3], [x + 2.5, y + 0.3], [x + 0.3, y + 2.5], [x + 2.5, y + 2.5]]) {
+      out += box(lx, ly, 0.8, 0.8, 1.9, { top:'#b8926a', front:'#a9835c', right:'#9e7a54' });
+    }
+    // 좌판
+    out += box(x, y, 3.4, 3.4, 0.7, { top:c.seat, front:'#cdbb98', right:'#c2b08d' }, 1.9);
+    // 등받이
+    out += box(x + 0.25, y - 0.7, 2.9, 0.8, 3.0, { top:c.back, front:c.back, right:'#c8b793' }, 2.6);
     return out;
   }
   function desk(x, y, w = 16, d = 8) {
-    const wood = { top:'#f7e3c6', front:'#e2c5a0', right:'#d8b892' };
+    const wood = { top:'#fae2bd', front:'#e0bd92', right:'#d3ae80' };
     let out = shadow(x + w / 2, y + d / 2, 6, 0.1);
     // 다리
     const legs = [[x + 0.6, y + 0.6], [x + w - 2.2, y + 0.6], [x + 0.6, y + d - 2.2], [x + w - 2.2, y + d - 2.2]];
-    for (const [lx, ly] of legs) out += box(lx, ly, 1.6, 1.6, 4.2, { top:'#c9a982', front:'#bd9a72', right:'#b08e68' });
+    for (const [lx, ly] of legs) out += box(lx, ly, 1.6, 1.6, 4.2, { top:'#c29b70', front:'#b58c60', right:'#a88156' });
     out += box(x, y, w, d, 1.5, wood, 4.2);
     // 서랍
-    out += box(x + 0.8, y + d - 3.4, 4.0, 2.6, 3.4, { top:'#eed7b6', front:'#dcbf98', right:'#d3b58d' });
+    out += box(x + 0.8, y + d - 3.4, 4.0, 2.6, 3.4, { top:'#ecd0a8', front:'#d8b78c', right:'#cdab81' });
     return out;
   }
   function monitor(x, y) {
@@ -519,175 +526,266 @@
   /* =========================================================
      장면 조립
      ========================================================= */
+  const PAL = {
+    top:'#fbe8cb', front:'#e3c096', right:'#d1a97b',
+    legTop:'#c9a378', legFront:'#b78f63', legRight:'#aa8256',
+    seatTop:'#eae1cc', seatFront:'#dbcfb2', seatRight:'#cec0a1',
+    body:'#fffaf2', bodyFront:'#f2e2cd', bodyRight:'#e8d5bd'
+  };
+
   function buildFloor() {
     let g = '';
     // 바닥 그림자
-    g += poly([[0, 0.6], [128, 0.6], [128, 96.6], [0, 96.6]], '#000', 'opacity=".07" transform="translate(4,16)"');
-    // 바닥
-    g += `<defs><linearGradient id="floorG" x1="0" y1="0" x2=".35" y2="1">
-      <stop offset="0" stop-color="#f7e4c8"/><stop offset=".55" stop-color="#f0d6b4"/><stop offset="1" stop-color="#e8c9a2"/>
-    </linearGradient>
-    <linearGradient id="wallA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#fdf2e2"/></linearGradient>
-    <linearGradient id="wallB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf4e7"/><stop offset="1" stop-color="#f8ebd8"/></linearGradient>
-    <linearGradient id="glassG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7f1f6" stop-opacity=".62"/><stop offset="1" stop-color="#bfe6ee" stop-opacity=".38"/></linearGradient>
+    g += poly([[0, 0.6], [128, 0.6], [128, 96.6], [0, 96.6]], '#7a5232', 'opacity=".12" transform="translate(5,18)"');
+    g += `<defs>
+      <linearGradient id="floorG" x1="0" y1="0" x2=".3" y2="1">
+        <stop offset="0" stop-color="#f6dcb4"/><stop offset=".5" stop-color="#eec99b"/><stop offset="1" stop-color="#e2b986"/>
+      </linearGradient>
+      <linearGradient id="wallA" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fffdf8"/><stop offset=".72" stop-color="#fdf3e4"/><stop offset="1" stop-color="#f8e9d3"/>
+      </linearGradient>
+      <linearGradient id="wallB" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fdf7ee"/><stop offset=".72" stop-color="#f9edda"/><stop offset="1" stop-color="#f4e2c9"/>
+      </linearGradient>
+      <linearGradient id="glassG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#dff5fa" stop-opacity=".66"/><stop offset="1" stop-color="#b9e2ec" stop-opacity=".42"/>
+      </linearGradient>
+      <linearGradient id="sofaG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f9dfc8"/><stop offset="1" stop-color="#eecbae"/>
+      </linearGradient>
     </defs>`;
     g += poly([[0, 0], [128, 0], [128, 96], [0, 96]], 'url(#floorG)');
     // 마루 결
-    for (let y = 8; y < 96; y += 8) g += `<line x1="${P(0, y)[0]}" y1="${P(0, y)[1]}" x2="${P(128, y)[0]}" y2="${P(128, y)[1]}" stroke="#c9a67f" stroke-width="1" opacity=".22"/>`;
-    for (let x = 16; x < 128; x += 16) g += `<line x1="${P(x, 0)[0]}" y1="${P(x, 0)[1]}" x2="${P(x, 96)[0]}" y2="${P(x, 96)[1]}" stroke="#c9a67f" stroke-width="1" opacity=".13"/>`;
+    for (let y = 6; y < 96; y += 6) g += `<line x1="${P(0, y)[0]}" y1="${P(0, y)[1]}" x2="${P(128, y)[0]}" y2="${P(128, y)[1]}" stroke="#b8865a" stroke-width=".9" opacity=".26"/>`;
+    for (let x = 16; x < 128; x += 16) g += `<line x1="${P(x, 0)[0]}" y1="${P(x, 0)[1]}" x2="${P(x, 96)[0]}" y2="${P(x, 96)[1]}" stroke="#b8865a" stroke-width=".9" opacity=".16"/>`;
     // 바닥 테두리
-    g += poly([[0, 0], [128, 0], [128, 96], [0, 96]], 'none', 'stroke="#cba986" stroke-width="2.5" opacity=".55"');
+    g += poly([[0, 0], [128, 0], [128, 96], [0, 96]], 'none', 'stroke="#c49a70" stroke-width="2.4" opacity=".6"');
     return g;
   }
 
   function buildWalls(H = 26) {
     let g = '';
-    // 안쪽(뒤) 벽 두 장
     g += poly([[0, 0, 0], [128, 0, 0], [128, 0, H], [0, 0, H]], 'url(#wallA)');
     g += poly([[0, 0, 0], [0, 96, 0], [0, 96, H], [0, 0, H]], 'url(#wallB)');
     // 벽 상단 몰딩
-    g += poly([[0, 0, H], [128, 0, H], [128, 0, H + 1.4], [0, 0, H + 1.4]], '#f3e2cb');
-    g += poly([[0, 0, H], [0, 96, H], [0, 96, H + 1.4], [0, 0, H + 1.4]], '#efdcc3');
+    g += poly([[0, 0, H], [128, 0, H], [128, 0, H + 1.5], [0, 0, H + 1.5]], '#f4e3cc');
+    g += poly([[0, 0, H], [0, 96, H], [0, 96, H + 1.5], [0, 0, H + 1.5]], '#eedbc1');
     // 걸레받이
-    g += poly([[0, 0, 0], [128, 0, 0], [128, 0, 1.8], [0, 0, 1.8]], '#f0dcc0');
-    g += poly([[0, 0, 0], [0, 96, 0], [0, 96, 1.8], [0, 0, 1.8]], '#ecd6b8');
+    g += poly([[0, 0, 0], [128, 0, 0], [128, 0, 2.0], [0, 0, 2.0]], '#efdabb');
+    g += poly([[0, 0, 0], [0, 96, 0], [0, 96, 2.0], [0, 0, 2.0]], '#e9d2b0');
 
     // 창문 (y=0 벽)
     const wx1 = 62, wx2 = 96, wz1 = 7, wz2 = 20;
-    g += poly([[wx1, 0, wz1], [wx2, 0, wz1], [wx2, 0, wz2], [wx1, 0, wz2]], '#dbf1f7', 'opacity=".95"');
-    g += poly([[wx1, 0, wz1 + 6], [wx2, 0, wz1 + 6], [wx2, 0, wz1 + 7], [wx1, 0, wz1 + 7]], '#ffffff', 'opacity=".7"');
-    g += poly([[wx1 - 0.6, 0, wz1 - 0.6], [wx2 + 0.6, 0, wz1 - 0.6], [wx2 + 0.6, 0, wz1], [wx1 - 0.6, 0, wz1]], '#ffffff');
-    g += poly([[wx1 - 0.6, 0, wz2], [wx2 + 0.6, 0, wz2], [wx2 + 0.6, 0, wz2 + 0.6], [wx1 - 0.6, 0, wz2 + 0.6]], '#ffffff');
-    g += poly([[wx2, 0, wz1 - 0.6], [wx2 + 0.6, 0, wz1 - 0.6], [wx2 + 0.6, 0, wz2 + 0.6], [wx2, 0, wz2 + 0.6]], '#ffffff');
-    g += poly([[wx1 - 0.6, 0, wz1 - 0.6], [wx1, 0, wz1 - 0.6], [wx1, 0, wz2 + 0.6], [wx1 - 0.6, 0, wz2 + 0.6]], '#ffffff');
-    g += poly([[(wx1 + wx2) / 2 - 0.3, 0, wz1], [(wx1 + wx2) / 2 + 0.3, 0, wz1], [(wx1 + wx2) / 2 + 0.3, 0, wz2], [(wx1 + wx2) / 2 - 0.3, 0, wz2]], '#ffffff');
-    // 창가 커튼
-    g += poly([[wx1 - 3.2, 0, wz1 - 2], [wx1 - 1.4, 0, wz1 - 2], [wx1 - 2.0, 0, wz2 + 1.4], [wx1 - 3.8, 0, wz2 + 1.4]], '#ffe6d2', 'opacity=".9"');
-
-    // 액자 2개 (y=0 벽)
-    [[20, 8, 30, 16], [34, 12, 42, 18]].forEach((m, i) => {
-      g += poly([[m[0], 0, m[1]], [m[2], 0, m[1]], [m[2], 0, m[3]], [m[0], 0, m[3]]], i ? '#fff4e2' : '#f7ede0', 'stroke="#dcc4a4" stroke-width="1.4"');
-      g += poly([[m[0] + 1, 0, m[1] + 1], [m[2] - 1, 0, m[1] + 1], [m[2] - 1, 0, m[3] - 1], [m[0] + 1, 0, m[3] - 1]], i ? '#cfe9c4' : '#ffe0c2', 'opacity=".85"');
+    g += poly([[wx1, 0, wz1], [wx2, 0, wz1], [wx2, 0, wz2], [wx1, 0, wz2]], '#dff3f9');
+    g += poly([[wx1, 0, wz1 + 5.4], [wx2, 0, wz1 + 5.4], [wx2, 0, wz1 + 6.2], [wx1, 0, wz1 + 6.2]], '#ffffff', 'opacity=".75"');
+    g += poly([[wx1 + 8, 0, wz1 + 1.2], [wx2 - 12, 0, wz1 + 1.2], [wx2 - 12, 0, wz1 + 4.2], [wx1 + 8, 0, wz1 + 4.2]], '#cdeef7', 'opacity=".8"');
+    ['#ffffff'].forEach(c => {
+      g += poly([[wx1 - .7, 0, wz1 - .7], [wx2 + .7, 0, wz1 - .7], [wx2 + .7, 0, wz1], [wx1 - .7, 0, wz1]], c);
+      g += poly([[wx1 - .7, 0, wz2], [wx2 + .7, 0, wz2], [wx2 + .7, 0, wz2 + .7], [wx1 - .7, 0, wz2 + .7]], c);
+      g += poly([[wx2, 0, wz1 - .7], [wx2 + .7, 0, wz1 - .7], [wx2 + .7, 0, wz2 + .7], [wx2, 0, wz2 + .7]], c);
+      g += poly([[wx1 - .7, 0, wz1 - .7], [wx1, 0, wz1 - .7], [wx1, 0, wz2 + .7], [wx1 - .7, 0, wz2 + .7]], c);
+      g += poly([[(wx1 + wx2) / 2 - .35, 0, wz1], [(wx1 + wx2) / 2 + .35, 0, wz1], [(wx1 + wx2) / 2 + .35, 0, wz2], [(wx1 + wx2) / 2 - .35, 0, wz2]], c);
     });
+    // 창가 커튼
+    g += poly([[wx1 - 3.4, 0, wz1 - 2.4], [wx1 - 1.2, 0, wz1 - 2.4], [wx1 - 1.9, 0, wz2 + 1.6], [wx1 - 4.1, 0, wz2 + 1.6]], '#ffdcc0', 'opacity=".92"');
+    g += poly([[wx1 - 1.2, 0, wz1 - 2.4], [wx1 - .6, 0, wz1 - 2.4], [wx1 - 1.3, 0, wz2 + 1.6], [wx1 - 1.9, 0, wz2 + 1.6]], '#f6c9a6', 'opacity=".8"');
 
-    // 액자 (x=0 벽) — 회의실 쪽
-    g += poly([[0, 12, 9], [0, 30, 9], [0, 30, 18], [0, 12, 18]], '#fff4e2', 'stroke="#dcc4a4" stroke-width="1.4"');
-    g += poly([[0, 14, 10.4], [0, 28, 10.4], [0, 28, 16.6], [0, 14, 16.6]], '#cfe3c0', 'opacity=".9"');
-    g += poly([[0, 14, 10.4], [0, 28, 10.4], [0, 28, 12.2], [0, 14, 12.2]], '#e7f2da', 'opacity=".9"');
+    // 액자 (y=0 벽)
+    g += poly([[20, 0, 8], [31, 0, 8], [31, 0, 15], [20, 0, 15]], '#fff6e7', 'stroke="#d9bf9c" stroke-width="1.5"');
+    g += poly([[21, 0, 8.8], [30, 0, 8.8], [30, 0, 14.2], [21, 0, 14.2]], '#b9dfae');
+    g += `<circle cx="${P(25.5, 0, 12.6)[0]}" cy="${P(25.5, 0, 12.6)[1]}" r="3.4" fill="#ffe9a8"/>`;
+    g += poly([[35, 0, 10], [42, 0, 10], [42, 0, 16], [35, 0, 16]], '#fff6e7', 'stroke="#d9bf9c" stroke-width="1.4"');
+    g += poly([[35.8, 0, 10.7], [41.2, 0, 10.7], [41.2, 0, 15.3], [35.8, 0, 15.3]], '#ffd3b6');
+
+    // 액자 (x=0 벽)
+    g += poly([[0, 12, 9], [0, 30, 9], [0, 30, 18], [0, 12, 18]], '#fff6e7', 'stroke="#d9bf9c" stroke-width="1.5"');
+    g += poly([[0, 14, 10.3], [0, 28, 10.3], [0, 28, 16.7], [0, 14, 16.7]], '#c8e4bb');
+    g += poly([[0, 14, 10.3], [0, 28, 10.3], [0, 28, 12.0], [0, 14, 12.0]], '#e5f2da');
+
     // 벽 선반 (x=0 벽)
-    g += poly([[0, 52, 16], [0, 74, 16], [0, 74, 17], [0, 52, 17]], '#e9d2b2');
-    for (let i = 0; i < 5; i++) {
-      g += poly([[0, 54 + i * 4, 17], [0, 56.2 + i * 4, 17], [0, 56.2 + i * 4, 21], [0, 54 + i * 4, 21]], ['#f9b8b8', '#b9dcc2', '#ffd9a6', '#bcd8f0', '#e0c9f4'][i]);
+    g += poly([[0, 44, 16], [0, 70, 16], [0, 70, 17.2], [0, 44, 17.2]], '#e6cda9');
+    g += poly([[0, 44, 15.4], [0, 70, 15.4], [0, 70, 16], [0, 44, 16]], '#d5b78d');
+    for (let i = 0; i < 6; i++) {
+      const col = ['#f2a6a6', '#a8d4b0', '#f7cf95', '#aecdea', '#d6bdf0', '#f2b48f'][i];
+      g += poly([[0, 46 + i * 3.9, 17.2], [0, 48.4 + i * 3.9, 17.2], [0, 48.4 + i * 3.9, 20.6], [0, 46 + i * 3.9, 20.6]], col);
     }
+    // 화이트보드 (x=0 벽, 회의실 쪽)
+    g += poly([[0, 30, 6], [0, 48, 6], [0, 48, 14], [0, 30, 14]], '#ffffff', 'stroke="#cdb99e" stroke-width="1.4"');
+    g += poly([[0, 31.4, 7.4], [0, 40, 7.4], [0, 40, 8.1], [0, 31.4, 8.1]], '#9fc4d8', 'opacity=".85"');
+    g += poly([[0, 31.4, 9.4], [0, 44, 9.4], [0, 44, 10.1], [0, 31.4, 10.1]], '#c9b7a2', 'opacity=".8"');
+    g += poly([[0, 31.4, 11.4], [0, 42.4, 11.4], [0, 42.4, 12.1], [0, 31.4, 12.1]], '#c9b7a2', 'opacity=".8"');
     return g;
   }
 
   function buildFurniture() {
     const items = [];
     const add = (key, svg) => items.push({ key, svg });
+    const W = { top: PAL.top, front: PAL.front, right: PAL.right };
+    const LEG = { top: PAL.legTop, front: PAL.legFront, right: PAL.legRight };
 
-    /* ===== 다용도 회의실 (x 8..52, y 8..44) ===== */
-    add(16, poly([[9, 9], [51, 9], [51, 43], [9, 43]], '#f8f1e5', 'opacity=".95"'));
-    add(16.1, poly([[9, 9], [51, 9], [51, 43], [9, 43]], 'none', 'stroke="#e4d3bd" stroke-width="1.5"'));
-    // 유리벽 (y=8, x 8..52 / x=8, y 8..44)
-    add(17, poly([[8, 8, 0], [52, 8, 0], [52, 8, 17], [8, 8, 17]], 'url(#glassG)', 'stroke="#a9d3dd" stroke-width="1.4"'));
-    add(17, poly([[8, 8, 0], [8, 44, 0], [8, 44, 17], [8, 8, 17]], 'url(#glassG)', 'stroke="#a9d3dd" stroke-width="1.4"'));
-    // 기둥
-    for (const [px, py] of [[8, 8], [52, 8], [8, 44]]) add(px + py, box(px - 0.5, py - 0.5, 1.4, 1.4, 17.4, { top:'#c9b49a', front:'#b19c84', right:'#a38f77' }));
-    // 문 손잡이
-    add(60, `<circle cx="${P(52, 24, 8)[0]}" cy="${P(52, 24, 8)[1]}" r="2" fill="#c9b49a"/>`);
+    /* =========================================================
+       다용도 회의실 (x 8..52, y 8..44)
+       ========================================================= */
+    add(15, poly([[9, 9], [51, 9], [51, 43], [9, 43]], '#f9f2e6'));
+    add(15.1, poly([[9, 9], [51, 9], [51, 43], [9, 43]], 'none', 'stroke="#e2d0b6" stroke-width="1.6"'));
+    add(15.2, poly([[12, 12], [48, 12], [48, 40], [12, 40]], '#f4e9d9'));
+    // 유리벽
+    add(17, poly([[8, 8, 0], [52, 8, 0], [52, 8, 17], [8, 8, 17]], 'url(#glassG)', 'stroke="#93c6d4" stroke-width="1.3"'));
+    add(17, poly([[8, 8, 0], [8, 44, 0], [8, 44, 17], [8, 8, 17]], 'url(#glassG)', 'stroke="#93c6d4" stroke-width="1.3"'));
+    add(17.1, poly([[8, 8, 16.4], [52, 8, 16.4], [52, 8, 17.2], [8, 8, 17.2]], '#8fbfcd', 'opacity=".7"'));
+    add(17.1, poly([[8, 8, 16.4], [8, 44, 16.4], [8, 44, 17.2], [8, 8, 17.2]], '#8fbfcd', 'opacity=".7"'));
+    for (const [px, py] of [[8, 8], [52, 8], [8, 44]]) add(px + py, box(px - 0.6, py - 0.6, 1.5, 1.5, 17.6, { top:'#c7ae90', front:'#b0967a', right:'#a2886d' }));
+    add(60, `<circle cx="${P(52, 24, 8)[0]}" cy="${P(52, 24, 8)[1]}" r="2.2" fill="#c7ae90"/>`);
 
     // 회의 테이블
-    add(36, shadow(30, 26, 11, 0.12));
-    add(36.1, box(19, 20, 22, 12, 1.4, { top:'#fbeedb', front:'#e5cda9', right:'#dcc29c' }, 3.6));
-    add(36.2, box(20.2, 21.2, 2.4, 2.4, 3.6, { top:'#e7d0ae', front:'#d5bc98', right:'#cbb18d' }));
-    add(36.3, box(37.4, 28.4, 2.4, 2.4, 3.6, { top:'#e7d0ae', front:'#d5bc98', right:'#cbb18d' }));
-    add(36.4, plant(30, 26, 0.5));
-    // 노트북/서류
-    add(37, box(23, 23, 5, 3.4, 0.5, { top:'#ffffff', front:'#f1e6d4', right:'#e8dcc8' }, 5.1));
-    add(37.1, box(33, 27, 4, 3, 0.4, { top:'#cfe9f7', front:'#bcdcee', right:'#b0d3e7' }, 5.0));
-    // 의자 6개
-    for (const x of [23, 30.4, 37]) add(36 + x, chair(x, 16.6));
-    for (const x of [23, 30.4, 37]) add(58 + x, chair(x, 33.4));
+    add(34.4, poly([[16, 17], [44, 17], [44, 35], [16, 35]], '#f3e7d5'));
+    add(34.5, poly([[16, 17], [44, 17], [44, 35], [16, 35]], 'none', 'stroke="#e9dcc6" stroke-width="1.4"'));
+    add(35, shadow(30, 26, 11.5, 0.13));
+    add(35.1, box(19, 20, 22, 12, 1.5, { top:'#fff3e1', front:'#e6cba6', right:'#d9bb92' }, 3.5));
+    add(35.2, box(20.4, 21.2, 2.6, 2.6, 3.5, LEG));
+    add(35.2, box(37.0, 28.6, 2.6, 2.6, 3.5, LEG));
+    add(35.3, poly([[19.6, 20.6, 4.9], [40.4, 20.6, 4.9], [40.4, 20.6, 5.1], [19.6, 20.6, 5.1]], '#d8b78e', 'opacity=".7"'));
+    add(35.4, plant(30, 26, 0.55));
+    // 노트북·서류·컵
+    add(36, box(22.6, 23, 5.2, 3.6, 0.5, { top:'#ffffff', front:'#f0e4d1', right:'#e7d9c3' }, 5.0));
+    add(36.1, box(33, 26.6, 4.2, 3, 0.4, { top:'#cfe9f7', front:'#b9dcee', right:'#aad2e8' }, 5.0));
+    add(36.2, cyl(26.5, 30, 0.9, 1.2, { top:'#ffd9c2', front:'#f3e7d6' }, 5.0));
+    add(36.3, cyl(35.5, 22.4, 0.9, 1.2, { top:'#cdf0ff', front:'#f3e7d6' }, 5.0));
+    // 의자
+    for (const x of [22.6, 29.8, 37]) add(35 + x, chair(x, 16.4));
+    for (const x of [22.6, 29.8, 37]) add(56 + x, chair(x, 33.6, -1));
 
-    /* ===== 오픈형 사무실 (x 58..124, y 8..48) ===== */
-    add(70, poly([[60, 11], [122, 11], [122, 40], [60, 40]], '#f8e8d6', 'opacity=".7"'));
-    add(70.1, poly([[60, 11], [122, 11], [122, 40], [60, 40]], 'none', 'stroke="#eed9be" stroke-width="1.5"'));
-    const deskX = [63, 85, 107];
+    /* =========================================================
+       오픈형 사무실 (x 58..124, y 8..48)
+       ========================================================= */
+    add(70, poly([[61, 12], [121, 12], [121, 40], [61, 40]], '#e4e9da'));
+    add(70.05, poly([[61, 12], [121, 12], [121, 40], [61, 40]], 'none', 'stroke="#d2dcc3" stroke-width="1.8"'));
+    add(70.1, poly([[62.4, 13.4], [119.6, 13.4], [119.6, 38.6], [62.4, 38.6]], 'none', 'stroke="#dbe3cd" stroke-width="1.2"'));
+    const deskX = [62, 84, 106];
+    const dotCols = ['#7ce3f0', '#cbb7f7', '#a8ecc5'];
     deskX.forEach((dx, i) => {
-      add(70 + dx, chair(dx + 6.4, 21.6));
+      add(68 + dx, chair(dx + 6.3, 20.8));
       add(72 + dx, desk(dx, 12, 16, 8));
-      add(90 + dx, monitor(dx + 4.7, 13.6));
-      add(93 + dx, box(dx + 12.6, 16.4, 2.2, 2.2, 0.6, { top:['#f8bdc6','#c6e6f7','#ffe3ab'][i], front:'#efdcc0', right:'#e6d2b4' }, 5.7));
+      add(90 + dx, monitor(dx + 4.5, 13.4));
+      // 명패
+      add(93 + dx, box(dx + 12.2, 12.6, 3.4, 1.5, 1.4, { top:'#ffffff', front:'#f4ecdf', right:'#ece0cf' }, 5.7));
+      add(93.1 + dx, `<circle cx="${P(dx + 13, 12.6, 7.2)[0]}" cy="${P(dx + 13, 12.6, 7.2)[1]}" r="1.5" fill="${dotCols[i]}"/>`);
+      // 머그컵 / 메모
+      add(94 + dx, cyl(dx + 14.6, 17.6, 0.8, 1.1, { top:['#ffd9c2', '#cdf0ff', '#ffe8a8'][i], front:'#f6ece0' }, 5.7));
     });
-    // 프린터 / 서류함
-    add(140, box(114, 43, 6, 4.4, 5.2, { top:'#e7eef2', front:'#cddbe2', right:'#c0cfd7' }));
-    add(141, box(115, 43.6, 3.6, 1.6, 0.8, { top:'#ffffff', front:'#eef4f7', right:'#e6edf1' }, 5.2));
-    add(142, plantTall(120, 46.4, 0.85));
+    // 프린터
+    add(139.9, shadow(116.6, 45.4, 4, 0.12));
+    add(140, box(113.4, 43.2, 6.4, 4.4, 5.4, { top:'#eaf1f4', front:'#cddbe2', right:'#bcccd6' }));
+    add(140.1, box(114.4, 43.8, 3.8, 1.6, 0.9, { top:'#ffffff', front:'#eef4f7', right:'#e6edf1' }, 5.4));
+    // 정수기
+    add(145.9, shadow(62.4, 44.8, 2.6, 0.12));
+    add(146, box(60.6, 43, 3.6, 3.6, 6.2, { top:'#f7fbfd', front:'#e2ebef', right:'#d6e2e8' }));
+    add(146.1, cyl(62.4, 44.8, 1.5, 2.2, { top:'#bfe6f5', front:'#a8d9ec' }, 6.2));
+    add(147, plantTall(118.4, 46.2, 0.85));
+    add(148, plantTall(59.2, 9.6, 0.9));
 
-    /* ===== 셀프카페 (x 6..46, y 54..88) ===== */
-    add(60, poly([[7, 54], [45, 54], [45, 88], [7, 88]], '#f6e9d8', 'opacity=".62"'));
+    /* =========================================================
+       셀프카페 (x 6..46, y 54..88)
+       ========================================================= */
+    add(60, poly([[7, 54], [45, 54], [45, 88], [7, 88]], '#f8ecdb'));
+    add(60.1, poly([[7, 54], [45, 54], [45, 88], [7, 88]], 'none', 'stroke="#e8d6bd" stroke-width="1.6"'));
+    add(60.2, poly([[9, 56], [43, 56], [43, 86], [9, 86]], 'none', 'stroke="#efdfc9" stroke-width="1.2"'));
     // 카운터
-    add(66, shadow(21, 59, 8, 0.1));
-    add(66.1, box(8, 55, 26, 6, 6, { top:'#fbe6cd', front:'#e7c8a6', right:'#dcbb96' }));
-    add(66.2, poly([[8.6, 55.2, 4.4], [33.4, 55.2, 4.4], [33.4, 55.2, 4.9], [8.6, 55.2, 4.9]], '#d9b992'));
+    add(65, shadow(21, 59, 8.5, 0.13));
+    add(65.1, box(8, 54.6, 26, 6, 6.2, { top:'#fbe0c2', front:'#e7c39c', right:'#dbb58c' }));
+    add(65.2, poly([[8.6, 54.8, 4.6], [33.4, 54.8, 4.6], [33.4, 54.8, 5.2], [8.6, 54.8, 5.2]], '#cf9f70'));
+    add(65.3, box(9.4, 60, 24, 0.4, 4.2, { top:'#f3d2ae', front:'#e7c39c', right:'#dbb58c' }, 0.2));
     // 커피머신
-    add(70, box(10, 55.8, 6, 4.2, 5.4, { top:'#4d5560', front:'#3b434d', right:'#333b44' }, 6));
-    add(70.1, box(10.6, 55.9, 4.8, 0.6, 1.6, { top:'#7fe3f0', front:'#59c6d6', right:'#4bb4c4' }, 8.4));
-    add(70.2, box(11.2, 59.2, 1.4, 0.9, 0.9, { top:'#fff', front:'#eee', right:'#e6e6e6' }, 6));
-    // 머그컵들
-    for (let i = 0; i < 4; i++) add(71 + i, cyl(19.4 + i * 1.6, 57.6, 0.75, 1.1, { top:['#ffd9c2','#cdf0ff','#ffe8a8','#e7d6ff'][i], front:'#f4ede4' }, 6));
+    add(70, box(10, 55.6, 6, 4.2, 5.6, { top:'#4c545f', front:'#39414b', right:'#313942' }, 6.2));
+    add(70.1, box(10.7, 55.7, 4.6, 0.7, 1.5, { top:'#7fe3f0', front:'#57c5d5', right:'#49b3c3' }, 8.6));
+    add(70.2, box(11.2, 59.0, 1.5, 1.0, 0.9, { top:'#fff', front:'#eee', right:'#e6e6e6' }, 6.2));
+    add(70.3, box(12.8, 55.8, 1.0, 1.0, 0.9, { top:'#ff9f6b', front:'#f28a55', right:'#e57f4b' }, 8.9));
+    // 머그컵 진열
+    for (let i = 0; i < 4; i++) add(71 + i, cyl(19.6 + i * 1.7, 57.4, 0.78, 1.2, { top:['#ffd9c2', '#cdf0ff', '#ffe8a8', '#e7d6ff'][i], front:'#f4ede4' }, 6.2));
+    // 유리 진열장 + 케이크
+    add(73, box(27.4, 55.0, 5.6, 3.4, 4.4, { top:'#fdf1e4', front:'#ecd8bf', right:'#e2cbae' }, 6.2));
+    add(73.1, cyl(30.2, 56.6, 1.5, 1.4, { top:'#fff3e2', front:'#f6dcc0' }, 10.6));
+    add(73.2, cyl(30.2, 56.6, 1.1, 0.7, { top:'#ffc0b8', front:'#f4a7a0' }, 12.0));
     // 메뉴보드
-    add(74, poly([[35, 55, 7], [43, 55, 7], [43, 55, 15], [35, 55, 15]], '#f6f1e6', 'stroke="#d9c3a4" stroke-width="1.3"'));
-    add(74.1, poly([[36, 55, 8], [42, 55, 8], [42, 55, 9], [36, 55, 9]], '#c98a56', 'opacity=".55"'));
-    add(74.2, poly([[36, 55, 10.4], [41, 55, 10.4], [41, 55, 11.1], [36, 55, 11.1]], '#b9a894', 'opacity=".6"'));
-    add(74.3, poly([[36, 55, 12.4], [40, 55, 12.4], [40, 55, 13.1], [36, 55, 13.1]], '#b9a894', 'opacity=".6"'));
-    // 테이블 + 의자
-    add(96, shadow(33, 74, 6, 0.1));
-    add(96.1, cyl(33, 74, 6, 4, { top:'#fdf1de', front:'#e9d2b2' }));
-    add(96.2, cyl(33, 74, 0.8, 3.6, { top:'#dcc3a2', front:'#cbb08d' }, 0));
-    add(97, cyl(31.4, 72.4, 0.9, 1.2, { top:'#ffd7c0', front:'#f1e3d2' }, 4));
-    add(95, cyl(27.4, 81, 2.6, 3.4, { top:'#e9dcc8', front:'#d8c6ab' }));
-    add(95.1, cyl(40.4, 79.4, 2.6, 3.4, { top:'#e9dcc8', front:'#d8c6ab' }));
-    add(150, plantTall(10, 84, 1.25));
+    add(74, poly([[36, 54.4, 6], [44, 54.4, 6], [44, 54.4, 15], [36, 54.4, 15]], '#f7f1e4', 'stroke="#d5bd9c" stroke-width="1.4"'));
+    add(74.1, poly([[36.8, 54.4, 13.2], [43.2, 54.4, 13.2], [43.2, 54.4, 14.2], [36.8, 54.4, 14.2]], '#c98a56', 'opacity=".75"'));
+    add(74.2, poly([[37.4, 54.4, 11.4], [42.4, 54.4, 11.4], [42.4, 54.4, 12.1], [37.4, 54.4, 12.1]], '#b9a894', 'opacity=".7"'));
+    add(74.3, poly([[37.4, 54.4, 9.6], [41.8, 54.4, 9.6], [41.8, 54.4, 10.3], [37.4, 54.4, 10.3]], '#b9a894', 'opacity=".7"'));
+    add(74.4, poly([[37.4, 54.4, 7.8], [42.0, 54.4, 7.8], [42.0, 54.4, 8.5], [37.4, 54.4, 8.5]], '#b9a894', 'opacity=".7"'));
+    // 원형 테이블 + 스툴
+    add(96, shadow(33, 73.5, 6.4, 0.12));
+    add(96.1, cyl(33, 73.5, 6.2, 4.2, { top:'#fff3e2', front:'#e8cdaa' }));
+    add(96.2, cyl(33, 73.5, 0.9, 3.8, { top:'#dcc3a2', front:'#cbb08d' }));
+    add(96.3, cyl(31.2, 71.8, 0.95, 1.2, { top:'#ffd7c0', front:'#f1e3d2' }, 4.2));
+    add(96.4, cyl(35.2, 74.8, 1.5, 1.0, { top:'#fff6e6', front:'#f2e0c7' }, 4.2));
+    add(95, cyl(26.8, 80.4, 2.8, 3.6, { top:'#f0e2cb', front:'#dcc7a8' }));
+    add(95, cyl(40.2, 78.6, 2.8, 3.6, { top:'#f0e2cb', front:'#dcc7a8' }));
+    // 작은 테이블 + 의자
+    add(94, shadow(17, 73, 5, 0.1));
+    add(94.1, cyl(17, 73, 4.6, 3.8, { top:'#fdf0dc', front:'#e5cbaa' }));
+    add(94.2, cyl(17, 73, 0.8, 3.4, { top:'#dcc3a2', front:'#cbb08d' }));
+    add(94.3, cyl(17, 73, 0.9, 1.1, { top:'#ffd9c2', front:'#f2e6d6' }, 3.8));
+    add(93, chair(13.2, 78.2));
+    add(93.1, chair(20.4, 77.4));
+    add(150, plantTall(10.4, 84.4, 1.25));
+    add(151, plantTall(41.6, 85.4, 0.85));
+    // 오픈 사인
+    add(152, `<path d="M${P(8.4, 62.6, 0)[0]},${P(8.4, 62.6, 0)[1]} L${P(8.4, 62.6, 0)[0]},${+P(8.4, 62.6, 0)[1] - 60} L${+P(8.4, 62.6, 0)[0] + 42},${+P(8.4, 62.6, 0)[1] - 64} L${+P(8.4, 62.6, 0)[0] + 42},${+P(8.4, 62.6, 0)[1] - 22} Z" fill="#fff9ee" stroke="#e4d0b4" stroke-width="1.2"/>`);
+    add(152.1, `<text x="${+P(8.4, 62.6, 0)[0] + 21}" y="${+P(8.4, 62.6, 0)[1] - 40}" text-anchor="middle" font-size="11" fill="#c98a56">OPEN</text>`);
 
-    /* ===== 라운지 (x 58..120, y 56..88) ===== */
-    add(120, poly([[59, 56], [118, 56], [118, 87], [59, 87]], '#f5e7d4', 'opacity=".65"'));
-    add(120.1, `<ellipse cx="${P(86, 74, 0.1)[0]}" cy="${P(86, 74, 0.1)[1]}" rx="${13 * S * 1.15}" ry="${13 * S * 0.62}" fill="#efdcc3" opacity=".8"/>`);
+    /* =========================================================
+       라운지 (x 58..120, y 56..88)
+       ========================================================= */
+    add(118, poly([[59, 56], [118, 56], [118, 87], [59, 87]], '#f7e9d8'));
+    add(118.1, poly([[59, 56], [118, 56], [118, 87], [59, 87]], 'none', 'stroke="#e8d5be" stroke-width="1.6"'));
+    add(120, `<ellipse cx="${P(85, 74, 0.12)[0]}" cy="${P(85, 74, 0.12)[1]}" rx="${14 * S * 1.15}" ry="${14 * S * 0.62}" fill="#eedac0"/>`);
+    add(120.1, `<ellipse cx="${P(85, 74, 0.16)[0]}" cy="${P(85, 74, 0.16)[1]}" rx="${12.4 * S * 1.15}" ry="${12.4 * S * 0.62}" fill="none" stroke="#e0c9ab" stroke-width="1.6" opacity=".85"/>`);
     // 소파
-    add(130, shadow(71, 64, 11, 0.1));
-    add(130.1, box(60, 60, 22, 7.4, 3.4, { top:'#f7e2cd', front:'#e8cbae', right:'#dcbd9d' }));
-    add(130.2, box(60, 58, 22, 2.6, 8.4, { top:'#f9e8d6', front:'#e9cdb0', right:'#ddbf9f' }));
-    add(130.3, box(60, 60.2, 2.4, 7, 6.2, { top:'#f9e8d6', front:'#e9cdb0', right:'#ddbf9f' }));
-    add(130.4, box(79.6, 60.2, 2.4, 7, 6.2, { top:'#f9e8d6', front:'#e9cdb0', right:'#ddbf9f' }));
-    // 쿠션
-    add(131, box(63, 60.6, 6, 5.6, 1.6, { top:'#ffd9c8', front:'#f8c4ae', right:'#f2b9a1' }, 3.4));
-    add(131.1, box(72, 60.6, 6, 5.6, 1.6, { top:'#cfe9df', front:'#b6dccd', right:'#a9d3c3' }, 3.4));
+    add(130, shadow(71, 64, 11, 0.13));
+    add(130.1, box(60, 60.4, 22, 7.2, 3.2, { top:'url(#sofaG)', front:'#e8cbaa', right:'#dcbd9b' }));
+    add(130.2, box(60, 58, 22, 2.6, 8.6, { top:'#fae1cb', front:'#eac9ab', right:'#dcbb99' }));
+    add(130.3, box(60, 60.4, 2.6, 7, 6.4, { top:'#fae1cb', front:'#eac9ab', right:'#dcbb99' }));
+    add(130.4, box(79.4, 60.4, 2.6, 7, 6.4, { top:'#fae1cb', front:'#eac9ab', right:'#dcbb99' }));
+    add(131, box(63.4, 60.6, 6.4, 5.8, 1.5, { top:'#ffd2c0', front:'#f7bfa6', right:'#f0b29a' }, 3.2));
+    add(131.1, box(71.6, 60.6, 6.4, 5.8, 1.5, { top:'#cfe9df', front:'#b4dccc', right:'#a7d2c1' }, 3.2));
     // 커피 테이블
-    add(136, cyl(88, 74, 5.4, 3.2, { top:'#fdf2e0', front:'#e6cfae' }));
-    add(136.1, cyl(88, 74, 0.9, 3.2, { top:'#dcc3a2', front:'#cbb08d' }));
-    add(136.2, box(86, 72.6, 2.4, 1.8, 0.5, { top:'#ffe3d0', front:'#f2d9c4', right:'#ecd1ba' }, 3.7));
+    add(136, shadow(87, 74, 6, 0.12));
+    add(136.1, cyl(87, 74, 5.6, 3.4, { top:'#fff4e4', front:'#e6cfae' }));
+    add(136.2, cyl(87, 74, 0.9, 3.2, { top:'#dcc3a2', front:'#cbb08d' }));
+    add(136.3, box(85.2, 72.4, 2.6, 2.0, 0.5, { top:'#ffe3d0', front:'#f2d9c4', right:'#ecd1ba' }, 3.6));
+    add(136.4, cyl(89.4, 75.2, 0.8, 1.0, { top:'#cdf0ff', front:'#f0e6d8' }, 3.4));
     // 책장
-    add(150, shadow(107.5, 67, 4, 0.1));
-    add(150.1, box(104, 58, 7, 18, 14, { top:'#f6e4cc', front:'#e3c9a8', right:'#d7bb96' }));
+    add(150, shadow(107.6, 66.6, 4.4, 0.12));
+    add(150.1, box(104, 58, 7, 17, 14, { top:'#f2dcbe', front:'#dfc39c', right:'#d2b389' }));
     for (let s = 0; s < 3; s++) {
-      add(150.2 + s, poly([[104, 58, 3.4 + s * 4.2], [104, 76, 3.4 + s * 4.2], [104, 76, 3.9 + s * 4.2], [104, 58, 3.9 + s * 4.2]], '#c9ab84'));
+      add(150.2 + s, poly([[104, 58, 3.6 + s * 4.2], [104, 75, 3.6 + s * 4.2], [104, 75, 4.1 + s * 4.2], [104, 58, 4.1 + s * 4.2]], '#bf9a6c'));
       for (let b = 0; b < 7; b++) {
-        const col = ['#f6b8b8', '#b8dcc4', '#ffd9a0', '#bcd8f0', '#e0c9f4', '#f7c9a8', '#c8e8d8'][(b + s) % 7];
-        add(150.3 + s + b / 10, poly([[104, 59.4 + b * 2.3, 3.9 + s * 4.2], [104, 61.2 + b * 2.3, 3.9 + s * 4.2], [104, 61.2 + b * 2.3, 6.6 + s * 4.2], [104, 59.4 + b * 2.3, 6.6 + s * 4.2]], col));
+        const col = ['#ef9d9d', '#a5d3b4', '#f6c98a', '#a9c9e8', '#cdb3ee', '#f2b48f', '#b8ddc9'][(b + s) % 7];
+        add(150.3 + s + b / 10, poly([[104, 59.4 + b * 2.2, 4.1 + s * 4.2], [104, 61.1 + b * 2.2, 4.1 + s * 4.2], [104, 61.1 + b * 2.2, 6.9 + s * 4.2], [104, 59.4 + b * 2.2, 6.9 + s * 4.2]], col));
       }
     }
     // 스탠드
-    add(160, cyl(114, 70, 1.9, 0.7, { top:'#e9d6bb', front:'#d6bf9f' }));
-    add(160.1, `<rect x="${+P(114, 70, 4)[0] - 0.8}" y="${+P(114, 70, 4)[1]}" width="1.6" height="${8 * S}" fill="#cbb08d"/>`);
-    add(160.2, `<path d="M${+P(114, 70, 12)[0] - 13},${+P(114, 70, 12)[1]} L${+P(114, 70, 12)[0] + 13},${+P(114, 70, 12)[1]} L${+P(114, 70, 12)[0] + 8},${+P(114, 70, 12)[1] - 14} L${+P(114, 70, 12)[0] - 8},${+P(114, 70, 12)[1] - 14} Z" fill="#ffe6b8" stroke="#e8c98c" stroke-width="1.2"/>`);
-    add(161, plantTall(64, 84, 1.1));
-    add(162, plantTall(112, 85, 0.95));
+    add(160, cyl(113.6, 69.6, 2.0, 0.6, { top:'#e9d6bb', front:'#d6bf9f' }));
+    add(160.1, `<rect x="${+P(113.6, 69.6, 4)[0] - 0.9}" y="${+P(113.6, 69.6, 4)[1]}" width="1.8" height="${7.2 * S}" fill="#c9ae8b"/>`);
+    add(160.2, `<path d="M${+P(113.6, 69.6, 11.2)[0] - 14},${+P(113.6, 69.6, 11.2)[1]} L${+P(113.6, 69.6, 11.2)[0] + 14},${+P(113.6, 69.6, 11.2)[1]} L${+P(113.6, 69.6, 11.2)[0] + 8.6},${+P(113.6, 69.6, 11.2)[1] - 15} L${+P(113.6, 69.6, 11.2)[0] - 8.6},${+P(113.6, 69.6, 11.2)[1] - 15} Z" fill="#ffe9bd" stroke="#e8c98c" stroke-width="1.2"/>`);
+    add(161, plantTall(64, 83.6, 1.15));
+    add(162, plantTall(113.6, 85, 0.95));
+    // 사이드 테이블 + 화분
+    add(163, cyl(120.6, 60.4, 3.0, 3.0, { top:'#f6e6cf', front:'#e2cbaa' }));
 
-    // 화분 몇 개 (복도/모서리)
-    add(200, plantTall(54, 4, 1.2));
-    add(201, plantTall(2, 92, 1.15));
-    add(202, plantTall(126, 94, 1.0));
+    /* =========================================================
+       복도 · 입구 소품
+       ========================================================= */
+    add(200, plantTall(54.4, 4, 1.2));
+    add(201, plantTall(2.4, 92, 1.15));
+    add(202, plantTall(126.5, 94, 1.0));
+    add(203, plantTall(4, 46, 0.9));
+    // 현관 매트 + 신발장
+    add(205, poly([[64, 88.6], [86, 88.6], [86, 93.4], [64, 93.4]], '#e3d2b8'));
+    add(205.1, poly([[65.5, 89.6], [84.5, 89.6], [84.5, 92.4], [65.5, 92.4]], 'none', 'stroke="#d8c4a6" stroke-width="1.3"'));
+    add(206, shadow(58.4, 90, 4, 0.14));
+    add(206.1, box(55.4, 88, 6, 4, 5.6, { top:'#f4e2c8', front:'#e2c8a5', right:'#d6b995' }));
+    add(206.2, poly([[55.8, 91.4, 3.4], [61, 91.4, 3.4], [61, 91.4, 3.8], [55.8, 91.4, 3.8]], '#cbab84'));
 
     return items.sort((a, b) => a.key - b.key).map(i => i.svg).join('');
   }
@@ -718,17 +816,19 @@
     const t = c.theme;
     return `
     <g id="char-${c.id}" class="char" style="cursor:pointer">
-      <ellipse id="sh-${c.id}" cx="0" cy="3" rx="21" ry="7.5" fill="#6b4a2b" opacity=".16"/>
+      <ellipse id="sh-${c.id}" cx="0" cy="3" rx="20" ry="7" fill="#6b4a2b" opacity=".2"/>
       <g id="body-${c.id}" class="cb">
-        <circle cx="0" cy="-38" r="40" fill="url(#glow-${c.id})" opacity=".8"/>
-        <ellipse cx="-13.5" cy="-60" rx="7.6" ry="6.6" fill="${t.ear}" stroke="#e6b98c" stroke-width=".6" opacity=".95"/>
-        <ellipse cx="13.5" cy="-60" rx="7.6" ry="6.6" fill="${t.ear}" stroke="#e6b98c" stroke-width=".6" opacity=".95"/>
+        <circle cx="0" cy="-36" r="34" fill="url(#glow-${c.id})" opacity=".55"/>
+        <ellipse cx="-13.5" cy="-59.5" rx="7.8" ry="6.8" fill="url(#ear-${c.id})" stroke="#e8bd93" stroke-width=".6" opacity=".98"/>
+        <ellipse cx="13.5" cy="-59.5" rx="7.8" ry="6.8" fill="url(#ear-${c.id})" stroke="#e8bd93" stroke-width=".6" opacity=".98"/>
         <path d="M-1,-66 C-6,-74 -4,-78 1,-80 C2,-74 4,-71 3,-66 Z" fill="#8fce7f" stroke="#76b768" stroke-width=".7"/>
-        <ellipse id="armL-${c.id}" cx="-21.5" cy="-30" rx="5.6" ry="8.6" fill="${t.body}" opacity=".98"/>
-        <ellipse id="armR-${c.id}" cx="21.5" cy="-30" rx="5.6" ry="8.6" fill="${t.body}" opacity=".98"/>
+        <ellipse id="armL-${c.id}" cx="-21" cy="-31" rx="5" ry="8" fill="${t.body}" stroke="${t.body3}" stroke-width=".8" opacity=".95"/>
+        <ellipse id="armR-${c.id}" cx="21" cy="-31" rx="5" ry="8" fill="${t.body}" stroke="${t.body3}" stroke-width=".8" opacity=".95"/>
         <path d="M0,-64 C17.5,-64 23,-52 23,-38 C23,-16 14,-6 0,-6 C-14,-6 -23,-16 -23,-38 C-23,-52 -17.5,-64 0,-64 Z"
-              fill="url(#body-${c.id})" stroke="#8f7a5e" stroke-width=".7" stroke-opacity=".22"/>
-        <ellipse cx="0" cy="-23" rx="12.5" ry="9.5" fill="#ffffff" opacity=".38"/>
+              fill="${t.body}" stroke="${t.body3}" stroke-width="1.1" stroke-opacity=".5"/>
+        <ellipse cx="-4" cy="-48" rx="9.5" ry="8.5" fill="${t.body2}" opacity=".55"/>
+        <ellipse cx="1" cy="-15" rx="13" ry="7" fill="${t.body3}" opacity=".14"/>
+        <ellipse cx="0" cy="-24" rx="9.5" ry="6.6" fill="#ffffff" opacity=".16"/>
         <ellipse cx="-13.4" cy="-31" rx="4.4" ry="2.7" fill="#ff9b9b" opacity=".45"/>
         <ellipse cx="13.4" cy="-31" rx="4.4" ry="2.7" fill="#ff9b9b" opacity=".45"/>
         <ellipse cx="-7.4" cy="-42" rx="4.5" ry="5.4" fill="#33424e"/>
@@ -739,8 +839,8 @@
         <ellipse cx="-19" cy="-9" rx="5" ry="3.4" fill="${t.body2}"/>
         <ellipse cx="19" cy="-9" rx="5" ry="3.4" fill="${t.body2}"/>
       </g>
-      <text class="c-name" x="0" y="24" text-anchor="middle">${esc(c.short)}</text>
-      <g id="bub-${c.id}" class="bubble" transform="translate(0,-82)">
+      <text class="c-name" x="0" y="26" text-anchor="middle">${esc(c.short)}</text>
+      <g id="bub-${c.id}" class="bubble" transform="translate(0,-96)">
         <rect id="bubr-${c.id}" x="-40" y="-27" width="80" height="29" rx="14.5" fill="#fffdf8" stroke="#ecdac2" stroke-width="1.3"/>
         <path id="bubt-${c.id}" d="M-5.5,-0.5 L0,8 L5.5,-0.5 Z" fill="#fffdf8" stroke="#ecdac2" stroke-width="1.3"/>
         <text id="bubtx-${c.id}" x="0" y="-7" text-anchor="middle" font-size="12.5" fill="#6b5642">·</text>
@@ -756,8 +856,11 @@
         <stop offset="55%" stop-color="${t.glow}" stop-opacity=".0"/>
         <stop offset="100%" stop-color="${t.glow}" stop-opacity=".38"/>
       </radialGradient>
-      <radialGradient id="body-${c.id}" cx="38%" cy="26%" r="78%">
-        <stop offset="0" stop-color="${t.body2}"/><stop offset="55%" stop-color="${t.body}"/><stop offset="100%" stop-color="${t.body}"/>
+      <radialGradient id="body-${c.id}" cx="34%" cy="24%" r="86%">
+        <stop offset="0" stop-color="${t.body2}"/><stop offset="34%" stop-color="${t.body}"/><stop offset="100%" stop-color="${t.body3}"/>
+      </radialGradient>
+      <radialGradient id="ear-${c.id}" cx="35%" cy="30%" r="80%">
+        <stop offset="0" stop-color="#fff2e2"/><stop offset="100%" stop-color="${t.ear}"/>
       </radialGradient>`;
     }).join('');
   }
@@ -883,7 +986,8 @@
       c.phase += dt * (c.walking ? 11 : 2.2);
       const bob = c.walking ? -Math.abs(Math.sin(c.phase)) * 4.2 : Math.sin(c.phase) * 1.1;
       const squash = c.walking ? 1 + Math.sin(c.phase * 2) * 0.035 : 1 + Math.sin(c.phase) * 0.012;
-      n.body.setAttribute('transform', `translate(0,${bob.toFixed(2)}) scale(${(c.face * squash).toFixed(3)},${(1 / squash).toFixed(3)})`);
+      const SC = 1.16;
+      n.body.setAttribute('transform', `translate(0,${bob.toFixed(2)}) scale(${(c.face * squash * SC).toFixed(3)},${(SC / squash).toFixed(3)})`);
       n.armL.setAttribute('transform', `rotate(${(c.walking ? Math.sin(c.phase) * 26 : Math.sin(c.phase * .9) * 5).toFixed(1)} -21.5 -30)`);
       n.armR.setAttribute('transform', `rotate(${(c.walking ? -Math.sin(c.phase) * 26 : -Math.sin(c.phase * .9) * 5).toFixed(1)} 21.5 -30)`);
       n.shadow.setAttribute('opacity', c.walking ? 0.11 : 0.17);
