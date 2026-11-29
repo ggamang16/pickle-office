@@ -81,7 +81,7 @@ insert into public.pickle_states (id, name, owner, zone, status, x, y)
 values
   ('heedeung', '희동&버들&튼튼', '유림',  'office', '업무 중', 70, 25.5),
   ('hiroshi',  '히로시',        '심찬미', 'office', '집중 중', 92, 25.5),
-  ('boseul',   '이보슬 피클',    '이보슬', 'office', '업무 중', 114, 25.5)
+  ('boseul',   '포로리',        '이보슬', 'office', '업무 중', 114, 25.5)
 on conflict (id) do nothing;
 
 -- 끝! 이제 페이지의 ⚙️ 실시간 DB 설정에 URL 과 anon key 를 넣으면 실시간 연결됩니다.
