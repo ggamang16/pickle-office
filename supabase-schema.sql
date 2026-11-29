@@ -79,7 +79,7 @@ end $$;
 -- 6) 세 피클 자리 미리 만들어 두기
 insert into public.pickle_states (id, name, owner, zone, status, x, y)
 values
-  ('heedeung', '희동&버들&튼튼', '유림',  'office', '업무 중', 70, 25.5),
+  ('heedeung', '오대수',        '유림',  'office', '업무 중', 70, 25.5),
   ('hiroshi',  '히로시',        '심찬미', 'office', '집중 중', 92, 25.5),
   ('boseul',   '포로리',        '이보슬', 'office', '업무 중', 114, 25.5)
 on conflict (id) do nothing;
