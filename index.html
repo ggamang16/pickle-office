@@ -380,7 +380,7 @@
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="sheet">
     <h3 id="modalTitle">⚙️ 실시간 DB 설정 (Supabase)</h3>
-    <p>무료 Supabase 프로젝트의 URL과 anon key를 넣으면 세 사람 폰에서 피클이 실시간으로 같이 움직이고 대화해요. 비워 두면 이 기기 안에서만 데모로 동작해요.</p>
+    <p>굉장한미인비서실 Supabase 프로젝트에 이미 연결돼 있어요. 다른 프로젝트로 바꾸고 싶을 때만 URL과 anon key를 넣어 주세요. 아래 <b>해제</b>를 누르면 이 기기 안에서만 데모로 동작해요.</p>
     <div class="field">
       <label for="sbUrl">SUPABASE_URL</label>
       <input id="sbUrl" spellcheck="false" placeholder="https://xxxxxxxxxxxx.supabase.co" />
@@ -414,6 +414,13 @@
 
   /* ---------- 설정 ---------- */
   const S = 8, COS = 0.8660254, OX = 725, OY = 255;
+
+  // 기본 실시간 DB (굉장한미인비서실 · Supabase public 프로젝트)
+  // 접속 주소에 ?sb_url=…&sb_key=… 를 붙이거나 ⚙️ 설정에서 저장하면 그 값이 우선해요.
+  const SB_DEFAULT = {
+    url: 'https://xvswdpoltidvpggwfrtx.supabase.co',
+    key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh2c3dkcG9sdGlkdnBnZ3dmcnR4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MjA2MzAsImV4cCI6MjExMTQ5NjYzMH0.5QRVMRkM0X9u_B8RwhaZ568MVGo6WFwFYrapXWUwu2E'
+  };
 
   const ZONES = {
     office:  { name:'오픈형 사무실', icon:'💻', status:'업무 중' },
@@ -1431,8 +1438,8 @@
   /* ---------- 설정 UI ---------- */
   function openSettings() {
     const cfg = store.get('po.supabase', {}) || {};
-    document.getElementById('sbUrl').value = cfg.url || '';
-    document.getElementById('sbKey').value = cfg.key || '';
+    document.getElementById('sbUrl').value = cfg.url || SB_DEFAULT.url;
+    document.getElementById('sbKey').value = cfg.key || SB_DEFAULT.key;
     document.getElementById('modal').classList.add('on');
   }
   function closeSettings() { document.getElementById('modal').classList.remove('on'); }
@@ -1447,7 +1454,7 @@
     toast(ok ? '실시간 DB 연결됨' : '연결하지 못했어요', ok ? '이제 세 사람이 같이 움직여요!' : '주소와 키를 다시 확인해 주세요');
   }
   function clearSettings() {
-    store.del('po.supabase');
+    store.set('po.supabase', { demo: true });
     if (state.channel) { try { state.channel.unsubscribe(); } catch (e) {} }
     state.supabase = null; state.channel = null;
     closeSettings();
@@ -1485,8 +1492,10 @@
     const qUrl = qs.get('sb_url') || qs.get('supabase_url');
     const qKey = qs.get('sb_key') || qs.get('supabase_key');
     const cfg = store.get('po.supabase', {}) || {};
-    const url = qUrl || cfg.url, key = qKey || cfg.key;
-    if (url && key) {
+    const wantDemo = cfg.demo === true && !qUrl && !qKey;
+    const url = qUrl || cfg.url || SB_DEFAULT.url;
+    const key = qKey || cfg.key || SB_DEFAULT.key;
+    if (!wantDemo && url && key) {
       if (qUrl && qKey) store.set('po.supabase', { url: qUrl, key: qKey });
       connectSupabase(url, key, true);
     } else {

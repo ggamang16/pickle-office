@@ -43,7 +43,14 @@
 
 ---
 
-## Supabase 실시간 연결 (한 번만 설정)
+## Supabase 실시간 연결
+
+**이미 연결되어 있습니다.** `index.html` 에 굉장한미인비서실 Supabase 프로젝트(`xvswdpoltidvpggwfrtx`)의 Project URL 과 anon key 가 기본값(`SB_DEFAULT`)으로 들어 있어서, [https://ggamang16.github.io/pickle-office/](https://ggamang16.github.io/pickle-office/) 을 열면 바로 실시간 DB 에 붙습니다.
+
+- 접속 주소에 `?sb_url=…&sb_key=…` 를 붙이거나 **⚙️ 실시간 DB 설정** 에서 저장하면 그 값이 기본값보다 우선합니다.
+- 설정 창의 **해제** 를 누르면 이 기기 안에서만 도는 데모 모드로 돌아갑니다.
+
+### 처음부터 다시 만들 때 (참고)
 
 1. [supabase.com](https://supabase.com) 에서 **무료 프로젝트**를 만듭니다.
 2. 왼쪽 **SQL Editor** → `supabase-schema.sql` 내용을 붙여 넣고 **RUN**.
