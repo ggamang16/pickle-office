@@ -829,11 +829,11 @@
     out += `<ellipse cx="${n1(bx)}" cy="${n1(by0 - 4 * s)}" rx="${n1(86 * s)}" ry="${n1(48 * s)}" fill="url(#lampG)" opacity=".42"/>`;
 
     /* 트리 스커트 */
-    const skR = 4.2 * s;
+    const skR = 3.3 * s;
     const skX = skR * S * 1.2247, skY = skR * S * 0.7071, skC = by0 + 1.55 * s * S;
     out += `<ellipse cx="${n1(bx)}" cy="${n1(skC)}" rx="${n1(skX)}" ry="${n1(skY)}" fill="#b6313f"/>`;
-    out += `<ellipse cx="${n1(bx)}" cy="${n1(skC)}" rx="${n1(skX * 0.86)}" ry="${n1(skY * 0.86)}" fill="#c9434f" opacity=".55"/>`;
-    out += `<ellipse cx="${n1(bx)}" cy="${n1(skC)}" rx="${n1(skX)}" ry="${n1(skY)}" fill="none" stroke="#e3b25c" stroke-width="${n1(1.2 * s)}" opacity=".8"/>`;
+    out += `<ellipse cx="${n1(bx)}" cy="${n1(skC)}" rx="${n1(skX * 0.88)}" ry="${n1(skY * 0.88)}" fill="#cf5a62" opacity=".5"/>`;
+    out += `<ellipse cx="${n1(bx)}" cy="${n1(skC)}" rx="${n1(skX)}" ry="${n1(skY)}" fill="none" stroke="#f7e2b3" stroke-width="${n1(1.1 * s)}" opacity=".85"/>`;
 
     /* 화분 */
     out += cyl(cx, cy, 1.5 * s, 1.7 * s, { top:'#f2dcc0', front:'#c08f5c' });
@@ -1129,10 +1129,10 @@
     add(139.9, shadow(116.6, 45.4, 4, 0.12));
     add(140, box(113.4, 43.2, 6.4, 4.4, 5.4, { top:'#eaf1f4', front:'#cddbe2', right:'#bcccd6' }));
     add(140.1, box(114.4, 43.8, 3.8, 1.6, 0.9, { top:'#ffffff', front:'#eef4f7', right:'#e6edf1' }, 5.4));
-    // 정수기 (라운지 앞 복도 모서리)
-    add(145.9, shadow(57.8, 53.8, 2.6, 0.12));
-    add(146, box(56, 52, 3.6, 3.6, 6.2, { top:'#f7fbfd', front:'#e2ebef', right:'#d6e2e8' }));
-    add(146.1, cyl(57.8, 53.8, 1.5, 2.2, { top:'#bfe6f5', front:'#a8d9ec' }, 6.2));
+    // 정수기 (셀프카페 · 라운지 사이 복도)
+    add(145.9, shadow(51.8, 59.8, 2.6, 0.12));
+    add(146, box(50, 58, 3.6, 3.6, 6.2, { top:'#f7fbfd', front:'#e2ebef', right:'#d6e2e8' }));
+    add(146.1, cyl(51.8, 59.8, 1.5, 2.2, { top:'#bfe6f5', front:'#a8d9ec' }, 6.2));
     add(147, plantTall(118.4, 46.2, 0.85));
     add(148, plantTall(59.2, 9.6, 0.9));
     // 프린터 옆 선물 더미
