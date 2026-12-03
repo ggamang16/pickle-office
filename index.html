@@ -327,9 +327,9 @@
   #tagHot .tb-rim{opacity:0;pointer-events:none;transition:opacity .22s}
   #tagHot:hover .tb-rim,#tagHot:focus-visible .tb-rim,#tagHot.hot .tb-rim{opacity:1}
   #tbPillRect{transition:stroke .2s, fill .2s}
-  #tagHot:hover #tbPillRect,#tagHot:focus-visible #tbPillRect{stroke:#e2a63e;fill:#fffdf6}
+  #tagHot:hover #tbPillRect,#tagHot:focus-visible #tbPillRect{stroke:#dd9c2f;fill:#fff8ec}
   #tbPillRect{animation:tbGlow 3.6s ease-in-out infinite}
-  @keyframes tbGlow{0%,100%{stroke:#f2d6a4}50%{stroke:#e9bd72}}
+  @keyframes tbGlow{0%,100%{stroke:#ecc286}50%{stroke:#e5ac57}}
 
   .modal.tag .sheet{max-width:444px;padding:20px 20px 18px;position:relative}
   .tag-top{display:flex;align-items:center;gap:11px;margin-bottom:4px;padding-right:34px}
@@ -1134,9 +1134,10 @@
     return `<g id="tagHot" class="tb-hit" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="tagModal" aria-label="이달의 태그 화이트보드 · 눌러서 태그 복사">
       <polygon class="tb-rim" points="${quad(1.0, 1.0)}" fill="none" stroke="#f0bd57" stroke-width="2.6" stroke-linejoin="round"/>
       <g transform="${m}">
-        <rect x="2.1" y="3.1" width="17.8" height="3.9" rx="1.95" fill="#6b4a2b" opacity=".14" transform="translate(0,.5)"/>
-        <rect id="tbPillRect" x="2.1" y="3.15" width="17.8" height="3.9" rx="1.95" fill="#fffaf0" stroke="#f2d6a4" stroke-width=".2"/>
-        <text x="11" y="5.86" text-anchor="middle" font-size="1.9" fill="#7a3a2a" font-family="Jua, 'Gowun Dodum', sans-serif">📌 이달의 태그</text>
+        <rect x="2.3" y="2.95" width="17.4" height="4.3" rx="2.15" fill="#8a5230" opacity=".16" transform="translate(0,.55)"/>
+        <rect id="tbPillRect" x="2.3" y="3.0" width="17.4" height="4.3" rx="2.15" fill="#fff2df" stroke="#ecc286" stroke-width=".22"/>
+        <text x="4.9" y="6.02" text-anchor="middle" font-size="1.72" font-family="Jua, 'Gowun Dodum', sans-serif">📌</text>
+        <text x="12.1" y="6.0" text-anchor="middle" font-size="1.86" fill="#7d3421" font-family="Jua, 'Gowun Dodum', sans-serif">이달의 태그</text>
       </g>
       <polygon points="${quad(1.8, 1.8)}" fill="#ffffff" fill-opacity="0.001" style="pointer-events:all"/>
     </g>`;
