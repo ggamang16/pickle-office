@@ -2149,6 +2149,7 @@
   };
   let tagReady = false;
   let tagReturnFocus = null;
+  let tagHoverAt = 0;
 
   function tagText(kind) {
     if (kind === 'month') return TAGS.month;
@@ -2232,6 +2233,7 @@
     const m = document.getElementById('tagModal');
     if (!m || m.classList.contains('on')) return;
     if (!fromHover) tagReturnFocus = document.activeElement;
+    else tagHoverAt = Date.now();
     m.classList.add('on');
     if (!fromHover) {
       const b = document.getElementById('tagClose');
@@ -2275,7 +2277,7 @@
     const modal = document.getElementById('tagModal');
     if (!modal) return;
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) { closeTags(); return; }
+      if (e.target === modal) { if (Date.now() - tagHoverAt > 500) closeTags(); return; }
       const t = e.target instanceof Element ? e.target : null;
       if (!t) return;
       const chip = t.closest('[data-copy]');
